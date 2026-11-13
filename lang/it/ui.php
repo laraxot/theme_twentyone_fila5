@@ -9,4 +9,6 @@ return [
     'theme_dark' => 'Attiva tema scuro',
     'theme_light' => 'Attiva tema chiaro',
     'language' => 'Lingua',
+    'footer_tagline' => 'Prediction market con crediti virtuali a tappi di bottiglia, mercati chiari e regole trasparenti.',
+    'adults_only' => 'Solo maggiorenni',
 ];

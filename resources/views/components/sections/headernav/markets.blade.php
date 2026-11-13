@@ -11,7 +11,7 @@
 			<li class="flex flex-col w-[220px] p-3 space-y-4 transition-colors rounded justify-content-between hover:ring-1 hover:ring-gray-100">
 				<a href="
 					{{-- {{ "/categories/{$category->slug}" }} --}}
-					{{ route('category.view', ['lang'=>$lang,'slug' => $category->slug ]) }}
+					{{ route('category.view', ['slug' => $category->slug]) }}
 					">
 					<div class="flex items-center space-x-2">
 						<span class="grid text-blue-600 bg-blue-100 rounded place-items-center size-8">
@@ -30,7 +30,7 @@
 						<a class="block p-1 -ms-1 hover:text-blue-600" 
 							href="
 								{{-- {{ "/categories/{$child->slug}" }} --}}
-								{{ route('category.view', ['lang'=>$lang,'slug' => $child->slug ]) }}
+								{{ route('category.view', ['slug' => $child->slug]) }}
 								">
 							{{ $child->title }}
 						</a>

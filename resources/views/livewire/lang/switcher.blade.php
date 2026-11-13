@@ -11,7 +11,9 @@
 <div>
     <x-filament::dropdown>
         <x-slot name="trigger">
-            <button type="bottom" class="grid py-3 text-sm font-semibold transition rounded-lg place-items-center">
+            <button type="button" aria-haspopup="menu"
+                aria-label="{{ __('pub_theme::headernav.language', ['name' => $locales[$lang] ?? strtoupper((string) $lang)]) }}"
+                class="grid min-h-11 py-3 text-sm font-semibold transition rounded-lg place-items-center">
                 <div class="flex items-center space-x-2">
                     {{--  
                     <div>{{ $_theme->flag($lang) }}</div>
@@ -20,14 +22,14 @@
 					    icon="ui-flags.{{ $lang }}"
 					    class="size-5"
 				    />
-                    <span class="hidden sm:block">{{ $locales[$lang] }}</span>
-                    <x-heroicon-o-chevron-down class="hidden size-4 sm:block"/>
+                    <span class="sr-only sm:not-sr-only">{{ $locales[$lang] ?? strtoupper((string) $lang) }}</span>
+                    <x-heroicon-o-chevron-down class="hidden size-4 sm:block" aria-hidden="true"/>
                 </div>
             </button>
         </x-slot>
         <x-filament::dropdown.list>
             @foreach($locales as $key => $locale)
-                <x-filament::dropdown.list.item  href="{{ url('/'.$key.$base) }}" tag="a">
+                <x-filament::dropdown.list.item href="{{ url('/'.$key.$base) }}" tag="a" hreflang="{{ $key }}" lang="{{ $key }}">
                     <div class="flex items-center space-x-2">
                         {{--  
                         <div>{{ $_theme->flag($key) }}</div>

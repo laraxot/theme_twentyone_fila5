@@ -8,6 +8,9 @@
     $legal = $legal ?? [];
     $locale = app()->getLocale();
     $getLabel = fn ($item) => is_array($item) ? ($item[$locale] ?? $item['it'] ?? $item['en'] ?? '') : (string) $item;
+    // "/about" → "/it/about": i link del JSON sono senza lingua
+    $href = static fn (mixed $url): string => ! is_string($url) || $url === '' ? '#'
+        : (preg_match('#^([a-z][a-z0-9+.-]*:|\#)#i', $url) === 1 ? $url : \Mcamara\LaravelLocalization\Facades\LaravelLocalization::localizeUrl($url));
 @endphp
 
 <div class="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
@@ -20,7 +23,7 @@
                 <ul class="space-y-1">
                     @foreach ($group['links'] as $link)
                         <li>
-                            <a href="{{ $link['url'] ?? '#' }}"
+                            <a href="{{ $href($link['url'] ?? null) }}"
                                class="inline-block py-1.5 -my-1.5 text-sm text-gray-300 hover:text-white transition-colors">
                                 {{ $getLabel($link['label'] ?? '') }}
                             </a>

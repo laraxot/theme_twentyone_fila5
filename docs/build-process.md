@@ -1,167 +1,61 @@
 ---
-title: "build process"
-type: note
-tags: [documentation]
+title: "Build del tema TwentyOne (Vite + Tailwind v4)"
+type: runbook
+tags: [build, vite, tailwind, symlink, public_html]
 created: 2026-09-26
-updated: 2026-09-26
-qmd: "build process"
-issues: []
-discussions: []
-status: draft
+updated: 2026-11-11
+qmd: "twentyone build vite tailwind symlink public_html themes manifest"
+status: active
 ---
 
-# Build Process - Tema TwentyOne
+# Build del tema TwentyOne
 
-## Panoramica
-Il tema TwentyOne utilizza Vite per la compilazione degli asset con Tailwind CSS v4.
+Il CSS e il JS del sito si compilano con **Vite** (Tailwind CSS v4) dentro `Themes/TwentyOne/public/`.
 
-## Prerequisiti
-- Node.js >= 18
-- npm >= 9
-- PHP >= 8.3
-- Laravel 12
+## Come arrivano al browser: symlink, niente copia
 
-## Struttura Build
-
-### 1. Configurazione Vite
-Il file `vite.config.js` configura:
-- **Output**: `./public/` (cartella locale del tema)
-- **Manifest**: `manifest.json` (nella cartella public)
-- **Public Directory**: `../../../public_html/` (root del progetto)
-- **Assets**: CSS e JS in `./resources/`
-
-### 2. Processo di Build
+`public_html/themes/TwentyOne` è un **symlink** a `laravel/Themes/TwentyOne/public`:
 
 ```bash
-# Installazione dipendenze (solo la prima volta)
-npm install
-
-# Build per produzione
-npm run build
-
-# Copia asset in public_html
-npm run copy
+cd laravel && php artisan xot:theme-link --theme=TwentyOne
+# = ln -s ../../laravel/Themes/TwentyOne/public public_html/themes/TwentyOne  (relativo)
+#   e aggiunge TwentyOne/ e /TwentyOne a public_html/themes/.gitignore
 ```
 
-### 3. Output
-Gli asset compilati vengono salvati in:
-```
-./public/
-├── assets/
-│   ├── app-[hash].js
-│   └── app-[hash].css
-└── manifest.json
-```
+`public_html` è la document root del server: **non si cancella mai**. In `public_html/themes/` git versiona solo
+il `.gitignore` che elenca i link (`TwentyOne/` per una cartella reale, `/TwentyOne` per il link: git
+vede un symlink come un file); `Themes/TwentyOne/public/` (assets e `manifest.json`) è nel repository.
+`npm run copy` non serve più (ora stampa solo un promemoria).
 
-Dopo `npm run copy`, vengono copiati in:
-```
-../../../public_html/themes/TwentyOne/
-├── assets/
-│   ├── app-[hash].js
-│   └── app-[hash].css
-└── manifest.json
-```
+## Compilare
 
-## Tailwind CSS v4
-
-Il tema utilizza **Tailwind CSS v4.0.0-beta.10** con il plugin `@tailwindcss/vite`.
-
-### Configurazione
-```javascript
-// vite.config.js
-import tailwindcss from '@tailwindcss/vite'
-
-plugins: [
-    tailwindcss(),
-]
-```
-
-### CSS Entry Point
-```css
-/* resources/css/app.css */
-@import "tailwindcss";
-```
-
-## Errori Comuni
-
-### ViteManifestNotFoundException
-**Errore**: `Vite manifest not found at: /path/to/public_html/themes/TwentyOne/manifest.json`
-
-**Causa**: Gli asset non sono stati compilati o copiati.
-
-**Soluzione**:
 ```bash
 cd laravel/Themes/TwentyOne
-npm run build
-npm run copy
+npm ci            # la prima volta o quando cambia package-lock.json
+npx vite build    # scrive public/assets/app-<hash>.css|js e public/manifest.json
 ```
 
-### Node Modules mancanti
-**Errore**: `Cannot find module...`
+Quando cambia l'hash del CSS, il vecchio `public/assets/app-<hash>.css` si rinomina in `.bak`
+(regola del repository: mai cancellare) e si fa il commit del nuovo file e di `manifest.json`.
 
-**Soluzione**:
+Tailwind genera solo le classi che trova nei file: dopo aver aggiunto classi nuove in una vista
+(tema o moduli) **bisogna ricompilare**, altrimenti la classe non ha effetto.
+
+## Verifica
+
+Ogni `/themes/TwentyOne/...` chiesto dalla pagina deve rispondere 200:
+
 ```bash
-npm install
+curl -s -o /dev/null -w '%{http_code}\n' http://<dominio>/themes/TwentyOne/$(grep -o 'assets/app-[^"]*\.css' public/manifest.json)
 ```
 
-## Development vs Production
+## Build vecchie
 
-### Development
+Ogni build cambia il nome dei file (`app-<hash>.css`, `app-<hash>.js`). Le build non più nel
+`public/manifest.json` si rinominano `.bak` (ignorate da git, mai cancellate): il 12/11/2026 erano 27.
+
 ```bash
-npm run dev      # Vite dev server con hot reload
-npm run watch    # Build con watch mode
+cur=$(grep -o 'app-[A-Za-z0-9_-]*\.css' public/manifest.json)
+for f in public/assets/app-*.css; do [ "$(basename $f)" != "$cur" ] && mv "$f" "$f.bak"; done
 ```
 
-### Production
-```bash
-npm run build    # Build ottimizzata
-npm run copy     # Copia in public_html
-```
-
-## Integrazione Laravel
-
-Il tema viene caricato tramite Vite::asset() nelle view Blade:
-
-```blade
-<link rel="stylesheet" href="{{ Vite::asset('themes/TwentyOne/resources/css/app.css') }}">
-<script src="{{ Vite::asset('themes/TwentyOne/resources/js/app.js') }}" defer></script>
-```
-
-## Manutenzione
-
-### Aggiornamento Dipendenze
-```bash
-npm outdated                    # Verifica aggiornamenti disponibili
-npm update                      # Aggiorna dipendenze minor/patch
-npm install package@version     # Aggiorna specifico package
-```
-
-### Pulizia Cache
-```bash
-rm -rf node_modules
-rm package-lock.json
-npm install
-```
-
-## Troubleshooting
-
-### Build lenta
-- Verifica che non ci siano file enormi in `resources/`
-- Controlla eventuali loop nelle dipendenze
-- Usa `npm run build -- --debug` per diagnosticare
-
-### Asset non aggiornati
-1. Cancella `./public/assets/`
-2. Rifai `npm run build`
-3. Rifai `npm run copy`
-
-### Errori Tailwind v4
-Tailwind v4 è in beta, potrebbero esserci breaking changes:
-- Controlla la documentazione ufficiale
-- Verifica la compatibilità con `@tailwindcss/vite`
-- Downgrade a v3 se necessario per stabilità
-
-## Risorse
-- [Vite Documentation](https://vitejs.dev/)
-- [Tailwind CSS v4 Documentation](https://tailwindcss.com/docs)
-- [Laravel Vite Plugin](https://laravel.com/docs/vite)

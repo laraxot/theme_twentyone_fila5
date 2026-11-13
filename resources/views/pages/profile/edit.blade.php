@@ -17,11 +17,13 @@ new class extends Component {
     #[Locked]
     public ?\Modules\User\Models\BaseUser $user = null;
 
-    public string $name = '';
+    public string $first_name = '';
+
+    public string $last_name = '';
     public string $email = '';
     public string $current_password = '';
 
-    #[Validate('required|confirmed|min:6')]
+    #[Validate('required|confirmed|min:8')]
     public string $new_password = '';
     public string $new_password_confirmation = '';
     public string $delete_confirm_password = '';
@@ -34,15 +36,28 @@ new class extends Component {
         }
 
         $this->user = $user;
-        $this->name = $user->name;
+        // Nome e cognome come nella registrazione (prima il campo "name", vuoto per chi si registra dal sito).
+        $first = (string) ($user->first_name ?? '');
+        $last = (string) ($user->last_name ?? '');
+        if ($first === '' && $last === '' && is_string($user->name) && $user->name !== '') {
+            [$first, $last] = array_pad(explode(' ', trim($user->name), 2), 2, '');
+        }
+        $this->first_name = $first;
+        $this->last_name = $last;
         $this->email = $user->email;
     }
 
     public function updateProfile(): void
     {
-        $validated = $this->validate([
-            'name' => 'required|string|min:3',
-            'email' => 'required|min:3|email|max:255|unique:users,email,' . $this->user->id . ',id',
+        if (! $this->user) {
+            return;
+        }
+        // Unicità dell'email sul database degli utenti (connessione del modello): prima "unique:users"
+        // cercava la tabella nel database principale, dove non esiste, e il salvataggio andava in errore.
+        $this->validate([
+            'first_name' => 'required|string|min:2|max:100',
+            'last_name' => 'required|string|min:2|max:100',
+            'email' => ['required', 'email', 'max:255', Rule::unique($this->user::class, 'email')->ignore($this->user->getKey())],
         ]);
 
         // if the user hasn't changed their name or email and we also want to make, don't update and show error
@@ -50,16 +65,17 @@ new class extends Component {
             return;
         }
 
-        if ($this->user->name === $this->name && $this->user->email === $this->email) {
-            $this->dispatch('toast', message: 'Nothing to update.', data: ['position' => 'top-right', 'type' => 'info']);
+        if ($this->user->first_name === $this->first_name && $this->user->last_name === $this->last_name && $this->user->email === $this->email) {
+            $this->dispatch('toast', message: __('Nothing to update.'), data: ['position' => 'top-right', 'type' => 'info']);
             return;
         }
 
         if ($this->user) {
-            $this->user->fill(['email' => $this->email, 'name' => $this->name])->save();
+            app(\Modules\Predict\Actions\Profile\UpdatePlayerDetailsAction::class)
+                ->execute($this->user, $this->first_name, $this->last_name, $this->email);
         }
 
-        $this->dispatch('toast', message: 'Successfully updated profile.', data: ['position' => 'top-right', 'type' => 'success']);
+        $this->dispatch('toast', message: __('Successfully updated profile.'), data: ['position' => 'top-right', 'type' => 'success']);
     }
 
     public function updatePassword(): void
@@ -67,14 +83,12 @@ new class extends Component {
         $validated = $this->validate();
 
         if (!$this->user || !Hash::check($this->current_password, $this->user->password)) {
-            $this->dispatch('toast', message: 'Current Password Incorrect', data: ['position' => 'top-right', 'type' => 'danger']);
+            $this->dispatch('toast', message: __('Current Password Incorrect'), data: ['position' => 'top-right', 'type' => 'danger']);
             return;
         }
 
-        $this->dispatch('toast', message: 'Successfully updated password.', data: ['position' => 'top-right', 'type' => 'success']);
-        if ($this->user) {
-            $this->user->fill(['password' => Hash::make($this->new_password), 'remember_token' => Str::random(60)])->save();
-        }
+        $this->user->fill(['password' => Hash::make($this->new_password), 'remember_token' => \Illuminate\Support\Str::random(60)])->save();
+        $this->dispatch('toast', message: __('Successfully updated password.'), data: ['position' => 'top-right', 'type' => 'success']);
 
         $this->reset(['current_password', 'new_password', 'new_password_confirmation']);
     }
@@ -82,7 +96,7 @@ new class extends Component {
     public function destroy(): \Illuminate\Http\RedirectResponse
     {
         if (!$this->user || !Hash::check($this->delete_confirm_password, $this->user->password)) {
-            $this->dispatch('toast', message: 'The Password you entered is incorrect', data: ['position' => 'top-right', 'type' => 'danger']);
+            $this->dispatch('toast', message: __('The Password you entered is incorrect'), data: ['position' => 'top-right', 'type' => 'danger']);
             $this->reset(['delete_confirm_password']);
             return redirect()->back();
         }
@@ -92,9 +106,11 @@ new class extends Component {
             return redirect('/');
         }
 
-        Auth::logout();
+        \Illuminate\Support\Facades\Auth::logout();
 
-        if ($user instanceof \Modules\User\Models\User) {
+        // L'utente del tenant è Modules\Predict\Models\User (estende BaseUser, non Modules\User\Models\User):
+        // con il vecchio controllo l'account non veniva mai cancellato, si veniva solo disconnessi.
+        if ($user instanceof \Modules\User\Models\BaseUser) {
             $user->delete();
         }
 
@@ -112,17 +128,14 @@ new class extends Component {
 ?>
 
 
-<x-layouts.app>
-
-    <x-slot name="header">
-        <h2 class="text-lg font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            {{ __('Profile') }}
-        </h2>
-    </x-slot>
+<x-layouts.app :title="__('pub_theme::headernav.my_data')">
+    <div class="mx-auto w-full max-w-3xl px-4 pt-8 sm:px-6">
+        <h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white">{{ __('pub_theme::headernav.my_data') }}</h1>
+    </div>
 
     @volt('profile.edit')
-        <div class="pb-5">
-            <div class="mx-auto space-y-6">
+        <div class="pb-24 md:pb-10">
+            <div class="mx-auto mt-6 max-w-3xl space-y-6 px-4 sm:px-6">
 
                 {{-- Update Profile Section --}}
                 <section
@@ -135,8 +148,11 @@ new class extends Component {
                                 {{ __("Update your account's profile information and email address.") }}</p>
                         </header>
                         <form wire:submit="updateProfile" class="mt-6 space-y-6">
-                            <x-ui.input label="Name" type="text" id="name" name="name" wire:model="name" />
-                            <x-ui.input label="Email address" type="email" id="email" name="email"
+                            <div class="grid gap-4 sm:grid-cols-2">
+                                <x-ui.input :label="__('pub_theme::auth.profile.first_name')" type="text" id="first_name" name="first_name" wire:model="first_name" autocomplete="given-name" />
+                                <x-ui.input :label="__('pub_theme::auth.profile.last_name')" type="text" id="last_name" name="last_name" wire:model="last_name" autocomplete="family-name" />
+                            </div>
+                            <x-ui.input :label="__('Email address')" type="email" id="email" name="email"
                                 wire:model="email" />
                             <div class="flex items-start">
                                 <div>
@@ -160,11 +176,11 @@ new class extends Component {
                         </header>
                         <form wire:submit="updatePassword" class="mt-6 space-y-6">
 
-                            <x-ui.input label="Current Password" type="password" id="current_password"
+                            <x-ui.input :label="__('Current Password')" type="password" id="current_password"
                                 name="current_password" wire:model="current_password" />
-                            <x-ui.input label="New Password" type="password" id="new_password" name="new_password"
+                            <x-ui.input :label="__('New Password')" type="password" id="new_password" name="new_password"
                                 wire:model="new_password" />
-                            <x-ui.input label="Confirm New Password" type="password" id="new_password_confirmation"
+                            <x-ui.input :label="__('Confirm New Password')" type="password" id="new_password_confirmation"
                                 name="new_password_confirmation" wire:model="new_password_confirmation" />
 
                             <div class="flex items-start">
@@ -209,7 +225,7 @@ new class extends Component {
                                         {{ __('After deleting your account, all data and resources are permanently removed. Enter your password to confirm deletion.') }}
                                     </p>
 
-                                    <x-ui.input label="Password" type="password" id="delete_confirm_password"
+                                    <x-ui.input :label="__('Password')" type="password" id="delete_confirm_password"
                                         name="delete_confirm_password" wire:model="delete_confirm_password" />
 
                                     <div class="flex justify-end mt-6">

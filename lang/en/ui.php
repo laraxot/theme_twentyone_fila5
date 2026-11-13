@@ -9,4 +9,6 @@ return [
     'theme_dark' => 'Switch to dark theme',
     'theme_light' => 'Switch to light theme',
     'language' => 'Language',
+    'footer_tagline' => 'Prediction market with virtual bottle-cap credits, clear markets and transparent rules.',
+    'adults_only' => 'Adults only',
 ];

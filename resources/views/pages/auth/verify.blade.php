@@ -1,80 +1,66 @@
 <?php
 
-use Illuminate\Auth\Events\Verified;
-use Illuminate\Support\Facades\Auth;
-use function Laravel\Folio\{middleware, name};
 use Livewire\Volt\Component;
+
+use function Laravel\Folio\{middleware, name};
 
 middleware(['auth', 'throttle:6,1']);
 name('verification.notice');
 
+/*
+ * Conferma dell'indirizzo email. Prima: pagina del kit "Genesis" in inglese, e "manda di nuovo il
+ * link" lanciava l'evento Verified (come se l'email fosse confermata) senza che lo fosse.
+ */
 new class extends Component
 {
-    public function resend()
+    public bool $sent = false;
+
+    public function resend(): mixed
     {
         $user = auth()->user();
-        if ($user->hasVerifiedEmail()) {
-            redirect('/');
+        if ($user === null) {
+            return redirect()->route('login');
         }
+        if (method_exists($user, 'hasVerifiedEmail') && $user->hasVerifiedEmail()) {
+            return redirect(url(app()->getLocale()));
+        }
+        if (method_exists($user, 'sendEmailVerificationNotification')) {
+            $user->sendEmailVerificationNotification();
+        }
+        $this->sent = true;
 
-        $user->sendEmailVerificationNotification();
-
-        event(new Verified($user));
-
-        $this->dispatch('resent');
-        session()->flash('resent');
+        return null;
     }
 };
 
 ?>
 
-<x-layouts.main>
-
-    <div class="flex flex-col items-stretch justify-center w-screen min-h-screen py-10 sm:items-center">
-
-        <div class="sm:mx-auto sm:w-full sm:max-w-md">
-            <x-ui.link href="{{ route('home') }}">
-                <x-ui.logo class="w-auto h-10 mx-auto text-gray-700 fill-current dark:text-gray-100" />
-            </x-ui.link>
-
-            <h2 class="mt-6 text-2xl font-extrabold leading-9 text-center text-gray-700 dark:text-gray-200">
-                Verify your email address
-            </h2>
-
-            <div class="mt-2 text-sm leading-5 text-center text-gray-600 dark:text-gray-400 space-x-0.5">
-                <span>Or</span>
-                <button onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="text-gray-500 underline cursor-pointer dark:text-gray-400 dark:hover:text-gray-300 hover:text-gray-800">
-                    sign out
-                </button>
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
-                    @csrf
-                </form>
+<x-layouts.app :title="__('pub_theme::auth.verify.title')">
+    <div class="flex min-h-[70vh] items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+            <div class="mb-8 text-center">
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ __('pub_theme::auth.verify.title') }}</h1>
             </div>
-        </div>
-
-        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
 
             @volt('auth.verify')
-            <div class="px-10 py-0 sm:py-8 sm:shadow-sm sm:bg-white dark:sm:bg-gray-950/50 dark:border-gray-200/10 sm:border sm:rounded-lg border-gray-200/60">
-                @if (session('resent'))
-                <div class="flex items-center px-4 py-3 mb-6 text-sm text-white bg-green-500 rounded shadow" role="alert">
-                    <svg class="w-4 h-4 mr-3 fill-current" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
-                    </svg>
-
-                    <p>A fresh verification link has been sent to your email address.</p>
-                </div>
+            <div class="space-y-5 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                @if ($sent)
+                    <p class="rounded-lg bg-green-50 p-4 text-sm font-medium text-green-800 dark:bg-green-900/30 dark:text-green-200" role="status">
+                        {{ __('pub_theme::auth.verify.sent') }}
+                    </p>
                 @endif
-
-                <div class="text-sm leading-6 text-gray-700 dark:text-gray-400">
-                    <p>Before proceeding, please check your email for a verification link. If you did not receive the
-                        email, <a wire:click="resend" class="text-gray-700 underline transition duration-150 ease-in-out cursor-pointer dark:text-gray-300 hover:text-gray-600 focus:outline-none focus:underline">click
-                            here to request another</a>.</p>
-                </div>
+                <p class="text-sm leading-6 text-gray-700 dark:text-gray-300">{{ __('pub_theme::auth.verify.text') }}</p>
+                <button type="button" wire:click="resend" wire:loading.attr="disabled"
+                        class="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-60">
+                    {{ __('pub_theme::auth.verify.resend') }}
+                </button>
             </div>
             @endvolt
 
+            <form method="POST" action="{{ route('logout') }}" class="mt-6 text-center text-sm">
+                @csrf
+                <button type="submit" class="font-medium text-blue-600 hover:underline dark:text-blue-400">{{ __('pub_theme::auth.verify.logout') }}</button>
+            </form>
         </div>
     </div>
-
-</x-layouts.main>
+</x-layouts.app>

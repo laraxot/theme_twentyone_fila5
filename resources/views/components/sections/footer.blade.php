@@ -1,5 +1,6 @@
-<footer class="py-8 text-white bg-gray-900 xl:py-16">
-    <div class="container max-w-6xl mx-auto space-y-6">
+<footer class="py-8 pb-24 text-white bg-gray-900 md:pb-8 xl:py-16">
+    {{-- px: margini laterali (prima sotto i 1152px il testo toccava i bordi); pb-24 su telefono: spazio per la barra in basso --}}
+    <div class="container max-w-6xl px-4 mx-auto space-y-6 sm:px-6 lg:px-8">
         @php
             $footerLinks = array_values(array_filter(
                 $blocks,
@@ -13,13 +14,13 @@
                 <div class="space-y-1">
                     <p class="text-sm font-semibold text-white">{{ config('app.name') }}</p>
                     <p class="max-w-xl text-pretty text-sm text-gray-400">
-                        Prediction market con crediti virtuali a tappi di bottiglia, mercati chiari e regole trasparenti.
+                        {{ __('pub_theme::ui.footer_tagline') }}
                     </p>
                 </div>
 
                 <div class="flex items-center gap-3">
-                    <div class="grid text-sm font-semibold text-gray-900 bg-white rounded place-items-center size-8">
-                        <span>18+</span>
+                    <div class="grid text-sm font-semibold text-gray-900 bg-white rounded place-items-center size-8" title="{{ __('pub_theme::ui.adults_only') }}">
+                        <span aria-hidden="true">18+</span><span class="sr-only">{{ __('pub_theme::ui.adults_only') }}</span>
                     </div>
                 </div>
             </div>

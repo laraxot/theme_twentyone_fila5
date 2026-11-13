@@ -4,7 +4,7 @@ type: index
 status: active
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-10-14
+updated: 2026-11-12
 qmd: "twentyone theme docs indice stato non usato fixcity importato progetto predict classificazione cartelle"
 issues: []
 discussions: []
@@ -14,6 +14,19 @@ discussions: []
 
 **Path**: `laravel/Themes/TwentyOne/docs/`  
 **Tema**: @Themes/TwentyOne
+
+## Nel progetto Predict (base_predict_fila5) — tema pubblico attivo
+
+In questo progetto TwentyOne **è** il tema del sito pubblico (`pub_theme`). Documenti di lavoro aggiornati:
+
+| Documento | Contenuto |
+|---|---|
+| [front-office-audit.md](front-office-audit.md) | Verifica completa del front office del 12/11/2026: come rifarla, cosa è stato corretto, cosa resta |
+| [build-process.md](build-process.md) | Build Vite, symlink `public_html/themes/TwentyOne`, build vecchie archiviate `.bak` |
+| [stories/production-readiness.story.md](stories/production-readiness.story.md) | Story BMAD del rilascio in produzione (coordinamento tra agenti) |
+| `../../../Modules/Predict/docs/manuale/` | Manuale d'uso (md + pdf) per tutte le figure |
+
+La sezione seguente descrive lo stato del tema visto dal progetto Fixcity (2026-10-14).
 
 ## Stato del tema (verificato 2026-10-14)
 
@@ -47,7 +60,9 @@ Build reale (`package.json`): `npm run build` (`vite build`, uscita in `./public
 ### Manuale utente
 | File | Scopo |
 |------|-------|
-| [manuale-uso-front-office.md](manuale-uso-front-office.md) | Manuale d'uso completo del front office (rotte verificate, flussi, a11y, errori) |
+| [Manuale utente front office](../../../Modules/Predict/docs/manuale/01-visitatore.md) | **Per visitatori e giocatori**: schermate numerate, passo per passo (capitoli 1–2) |
+| [manuale-uso-front-office.md](manuale-uso-front-office.md) | Scheda tecnica del front office (rotte verificate, flussi, a11y, errori) |
+| [stories/front-office-user-manual-screenshots.story.md](stories/front-office-user-manual-screenshots.story.md) | Story BMAD: manuale utente FO con schermate + correzioni del percorso del giocatore |
 | [manuale-uso-front-office.pdf](manuale-uso-front-office.pdf) | Stessa guida in PDF stampabile |
 | [stories/front-office-manual-and-a11y.story.md](stories/front-office-manual-and-a11y.story.md) | Story BMAD: manuale + fix a11y/404/soft-404 |
 

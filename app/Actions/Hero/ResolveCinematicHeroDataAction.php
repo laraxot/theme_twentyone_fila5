@@ -8,6 +8,8 @@ use Illuminate\Support\Collection;
 use Spatie\QueueableAction\QueueableAction;
 use Throwable;
 
+use function Safe\preg_match;
+
 /**
  * Hero cinematografico homepage TwentyOne (tema Predict).
  * Su basi senza Modules\Predict (FixCity) usa solo copy/fallback tipizzati.
@@ -40,8 +42,8 @@ final class ResolveCinematicHeroDataAction
      *         participants:int,
      *         volume:float,
      *         ends_at_human:string|null,
-     *         outcomes:array<int, array{title:string,percentage:float,image_url:string|null}>,
-     *         lead_outcome:array{title:string,percentage:float,image_url:string|null}|null
+     *         outcomes:array<int, array{title:string,percentage:float,image_url:string|null,color:string|null}>,
+     *         lead_outcome:array{title:string,percentage:float,image_url:string|null,color:string|null}|null
      *     }>
      * }
      */
@@ -60,17 +62,17 @@ final class ResolveCinematicHeroDataAction
             'subtitle' => $heroSubtitle ?? $this->translateText('predict::home.hero.subtitle', 'Mercati visuali, percentuali calcolate dal database e flussi pensati per capire chi sta davvero salendo.'),
             'primaryCta' => [
                 'text' => (string) ($ctaPrimary['text'] ?? $this->translateText('predict::home.hero.cta_primary.label', 'Esplora i mercati')),
-                'url' => (string) ($ctaPrimary['url'] ?? $this->localizedUrl($locale, '/predicts')),
+                'url' => $this->ctaUrl($locale, $ctaPrimary['url'] ?? null, '/predicts'),
             ],
             'secondaryCta' => [
                 'text' => (string) ($ctaSecondary['text'] ?? $this->translateText('predict::home.hero.cta_secondary.label', 'Crea un account')),
-                'url' => (string) ($ctaSecondary['url'] ?? $this->localizedUrl($locale, '/register')),
+                'url' => $this->ctaUrl($locale, $ctaSecondary['url'] ?? null, '/auth/register'),
             ],
             'stats' => $this->buildStats($heroStats),
             'highlights' => [
-                $this->translateText('predict::home.hero.highlights.visual_first', 'Foto reali delle opzioni, non solo etichette'),
-                $this->translateText('predict::home.hero.highlights.multi_outcome', 'Solo mercati con almeno 4 possibili risposte'),
-                $this->translateText('predict::home.hero.highlights.db_backed', 'Percentuali e volumi derivati dai dati salvati nel DB'),
+                $this->translateText('predict::home.hero.highlights.visual_first', 'Gratis: si gioca con crediti virtuali'),
+                $this->translateText('predict::home.hero.highlights.multi_outcome', 'Sport, politica, tecnologia e spettacolo'),
+                $this->translateText('predict::home.hero.highlights.db_backed', 'Le percentuali cambiano a ogni scommessa'),
             ],
             'spotlightCards' => [],
         ];
@@ -139,17 +141,17 @@ final class ResolveCinematicHeroDataAction
         return [
             [
                 'value' => $this->formatCompact((int) $heroStats['marketsCount']),
-                'label' => $this->translateText('predict::home.hero.stats.active_markets', 'Mercati attivi'),
+                'label' => $this->translateText('predict::home.hero.stats.active_markets', 'Mercati aperti'),
                 'icon' => 'heroicon-o-presentation-chart-bar',
             ],
             [
                 'value' => $this->formatCompact((int) $heroStats['usersCount']),
-                'label' => $this->translateText('predict::home.hero.stats.users', 'Utenti registrati'),
+                'label' => $this->translateText('predict::home.hero.stats.users', 'Iscritti'),
                 'icon' => 'heroicon-o-user-group',
             ],
             [
                 'value' => $this->formatCompact((int) $heroStats['volumeCredits']),
-                'label' => $this->translateText('predict::home.hero.stats.volume', 'Crediti scambiati'),
+                'label' => $this->translateText('predict::home.hero.stats.volume', 'Crediti giocati'),
                 'icon' => 'heroicon-o-banknotes',
             ],
         ];
@@ -165,8 +167,8 @@ final class ResolveCinematicHeroDataAction
      *     participants:int,
      *     volume:float,
      *     ends_at_human:string|null,
-     *     outcomes:array<int, array{title:string,percentage:float,image_url:string|null}>,
-     *     lead_outcome:array{title:string,percentage:float,image_url:string|null}|null
+     *     outcomes:array<int, array{title:string,percentage:float,image_url:string|null,color:string|null}>,
+     *     lead_outcome:array{title:string,percentage:float,image_url:string|null,color:string|null}|null
      * }>
      */
     private function buildSpotlightCards(): array
@@ -206,6 +208,7 @@ final class ResolveCinematicHeroDataAction
                     $oTitle = $outcome['title'] ?? '';
                     $oPct = $outcome['percentage'] ?? 0;
                     $oImg = $outcome['image_url'] ?? null;
+                    $oColor = $outcome['color'] ?? null;
                     if (! is_string($oTitle)) {
                         continue;
                     }
@@ -213,6 +216,7 @@ final class ResolveCinematicHeroDataAction
                         'title' => $oTitle,
                         'percentage' => is_numeric($oPct) ? (float) $oPct : 0.0,
                         'image_url' => is_string($oImg) ? $oImg : null,
+                        'color' => is_string($oColor) ? $oColor : null,
                     ];
                 }
             }
@@ -238,6 +242,24 @@ final class ResolveCinematicHeroDataAction
         return $result;
     }
 
+    /**
+     * URL di un pulsante: gli indirizzi completi (https://…) restano come sono; i percorsi del sito
+     * ("predicts", "/auth/register") diventano quelli della lingua corrente (/it/predicts).
+     * Prima il JSON della home metteva "register" e "predicts" così com'erano: link relativi che
+     * da /it portavano a /register e /predicts, pagine inesistenti.
+     */
+    private function ctaUrl(string $locale, mixed $url, string $default): string
+    {
+        if (! is_string($url) || trim($url) === '') {
+            return $this->localizedUrl($locale, $default);
+        }
+        if (preg_match('#^[a-z][a-z0-9+.-]*:#i', $url) === 1 || str_starts_with($url, '#')) {
+            return $url;
+        }
+
+        return $this->localizedUrl($locale, '/'.ltrim($url, '/'));
+    }
+
     private function localizedUrl(string $locale, string $path): string
     {
         $localization = app('laravellocalization');
@@ -254,7 +276,7 @@ final class ResolveCinematicHeroDataAction
             return number_format($value / 1000000, 1, ',', '.').'M';
         }
 
-        if ($value >= 1000) {
+        if ($value >= 100000) {
             return number_format($value / 1000, 1, ',', '.').'K';
         }
 

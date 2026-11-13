@@ -1,51 +1,51 @@
 <?php
 
-use Illuminate\Support\Str;
+use Illuminate\Auth\Events\PasswordReset;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Events\PasswordReset;
+use Illuminate\Support\Str;
+use Livewire\Attributes\Validate;
+use Livewire\Volt\Component;
 
 use function Laravel\Folio\name;
 
-use Livewire\Volt\Component;
-use Livewire\Attributes\Validate;
-
 name('password.reset');
 
+/*
+ * Nuova password dal link ricevuto per email (manuale 2.10). Prima era la pagina del kit "Genesis":
+ * logo e testi in inglese, senza intestazione del sito e con il pulsante di conferma invisibile.
+ * Regola della password uguale alla registrazione: almeno 8 caratteri.
+ */
 new class extends Component
 {
     #[Validate('required')]
-    public $token;
+    public string $token = '';
 
     #[Validate('required|email')]
-    public $email;
+    public string $email = '';
 
     #[Validate('required|min:8|same:passwordConfirmation')]
-    public $password;
-    public $passwordConfirmation;
+    public string $password = '';
 
-    public function mount($token)
+    public string $passwordConfirmation = '';
+
+    public function mount(string $token): void
     {
-        $this->email = request()->query('email', '');
+        $email = request()->query('email', '');
+        $this->email = is_string($email) ? $email : '';
         $this->token = $token;
     }
 
-    public function resetPassword()
+    public function resetPassword(): mixed
     {
         $this->validate();
 
         $response = Password::broker()->reset(
-            [
-                'token' => $this->token,
-                'email' => $this->email,
-                'password' => $this->password,
-            ],
-            function ($user, $password) {
+            ['token' => $this->token, 'email' => $this->email, 'password' => $this->password],
+            function ($user, string $password): void {
                 $user->password = Hash::make($password);
-
                 $user->setRememberToken(Str::random(60));
-
                 $user->save();
 
                 event(new PasswordReset($user));
@@ -54,39 +54,58 @@ new class extends Component
             },
         );
 
-        if ($response == Password::PASSWORD_RESET) {
-            session()->flash(trans($response));
+        if ($response === Password::PASSWORD_RESET) {
+            session()->flash('status', __('pub_theme::auth.new_password.done'));
 
-            return redirect('/');
+            return redirect(url(app()->getLocale()));
         }
 
-        $this->addError('email', trans($response));
+        $this->addError('email', __(is_string($response) ? $response : 'passwords.token'));
+
+        return null;
     }
 };
 
 ?>
 
-<x-layouts.main>
-    <div class="flex flex-col items-stretch justify-center w-screen min-h-screen py-10 sm:items-center">
-
-        <div class="sm:mx-auto sm:w-full sm:max-w-md">
-            <x-ui.link href="{{ route('home') }}">
-                <x-ui.logo class="w-auto h-10 mx-auto text-gray-700 fill-current dark:text-gray-100" />
-            </x-ui.link>
-            <h2 class="mt-5 text-2xl font-extrabold leading-9 text-center text-gray-800 dark:text-gray-200">Reset
-                password</h2>
-        </div>
-        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-            <div class="px-10 py-0 sm:py-8 sm:shadow-sm sm:bg-white dark:sm:bg-gray-950/50 dark:border-gray-200/10 sm:border sm:rounded-lg border-gray-200/60">
-                @volt('auth.password.token')
-                <form wire:submit="resetPassword" class="space-y-6">
-                    <x-ui.input label="Email address" type="email" id="email" name="email" wire:model="email" />
-                    <x-ui.input label="Password" type="password" id="password" name="password" wire:model="password" />
-                    <x-ui.input label="Confirm Password" type="password" id="password_confirmation" name="password_confirmation" wire:model="passwordConfirmation" />
-                    <x-ui.button type="primary" rounded="md" submit="true">Reset password</x-ui.button>
-                </form>
-                @endvolt
+<x-layouts.app :title="__('pub_theme::auth.new_password.title')">
+    <div class="flex min-h-[70vh] items-center justify-center px-4 py-12">
+        <div class="w-full max-w-md">
+            <div class="mb-8 text-center">
+                <h1 class="text-2xl font-bold text-gray-900 dark:text-white">{{ __('pub_theme::auth.new_password.title') }}</h1>
+                <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{{ __('pub_theme::auth.new_password.subtitle') }}</p>
             </div>
+
+            @volt('auth.password.token')
+            <form wire:submit="resetPassword" class="space-y-5 rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-800">
+                <div>
+                    <label for="email" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('pub_theme::auth.new_password.email') }}</label>
+                    <input id="email" type="email" wire:model="email" autocomplete="email" required
+                           class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white" />
+                    @error('email') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label for="password" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('pub_theme::auth.new_password.password') }}</label>
+                    <input id="password" type="password" wire:model="password" autocomplete="new-password" required minlength="8"
+                           aria-describedby="password-hint"
+                           class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white" />
+                    <p id="password-hint" class="mt-1 text-xs text-gray-600 dark:text-gray-400">{{ __('pub_theme::auth.new_password.hint') }}</p>
+                    @error('password') <p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ $message }}</p> @enderror
+                </div>
+                <div>
+                    <label for="passwordConfirmation" class="mb-1 block text-sm font-medium text-gray-700 dark:text-gray-300">{{ __('pub_theme::auth.new_password.confirm') }}</label>
+                    <input id="passwordConfirmation" type="password" wire:model="passwordConfirmation" autocomplete="new-password" required
+                           class="w-full rounded-lg border border-gray-300 px-3 py-2 text-gray-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500 dark:border-gray-600 dark:bg-gray-900 dark:text-white" />
+                </div>
+                <button type="submit" class="w-full rounded-lg bg-blue-600 px-4 py-2.5 font-semibold text-white hover:bg-blue-700 disabled:opacity-60" wire:loading.attr="disabled">
+                    {{ __('pub_theme::auth.new_password.submit') }}
+                </button>
+            </form>
+            @endvolt
+
+            <p class="mt-6 text-center text-sm">
+                <a href="{{ route('password.request') }}" class="font-medium text-blue-600 hover:underline dark:text-blue-400">{{ __('pub_theme::auth.new_password.new_link') }}</a>
+            </p>
         </div>
     </div>
-</x-layouts.main>
+</x-layouts.app>
