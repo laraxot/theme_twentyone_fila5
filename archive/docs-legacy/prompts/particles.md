@@ -1,5 +1,0 @@
-# Particles
-
-
-
-https://openviking.ai/
