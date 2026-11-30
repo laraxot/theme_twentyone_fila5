@@ -5,8 +5,8 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/PHP-%3E%3D8.3-777BB4?logo=php&logoColor=white" alt="PHP >= 8.3">
-  <img src="https://img.shields.io/badge/Laravel-11%2B-FF2D20?logo=laravel&logoColor=white" alt="Laravel 11+">
-  <img src="https://img.shields.io/badge/Filament-3-ffab00" alt="Filament 3">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/Filament-5-ffab00" alt="Filament 5">
   <img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT">
   <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome">
 </p>
