@@ -1,75 +1,58 @@
----
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
----
+<p align="center">
+  <strong>TwentyOne</strong><br>
+  <sub>Tema front-office Laravel/Folio con integrazione Filament, pensato come variante autonoma del catalogo temi</sub>
+</p>
 
-# 🎯 TwentyOne
+<p align="center">
+  <img src="https://img.shields.io/badge/PHP-%3E%3D8.3-777BB4?logo=php&logoColor=white" alt="PHP >= 8.3">
+  <img src="https://img.shields.io/badge/Laravel-13-FF2D20?logo=laravel&logoColor=white" alt="Laravel 13">
+  <img src="https://img.shields.io/badge/Filament-5-ffab00" alt="Filament 5">
+  <img src="https://img.shields.io/badge/license-MIT-yellow.svg" alt="MIT">
+  <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome">
+</p>
 
-[![Theme](https://img.shields.io/badge/Theme-TwentyOne-546E7A.svg)](#)
-[![Laravel 12](https://img.shields.io/badge/Laravel-12-red.svg)](https://laravel.com/)
-[![Filament 5](https://img.shields.io/badge/Filament-5-ffab00.svg)](https://filamentphp.com/)
-[![PHP 8.4+](https://img.shields.io/badge/PHP-8.4+-777BB4.svg)](https://php.net/)
-[![PHPStan Level 10](https://img.shields.io/badge/PHPStan-Level%2010-brightgreen.svg)](https://phpstan.org/)
-[![PSR-12](https://img.shields.io/badge/Code-PSR--12-blue.svg)](https://www.php-fig.org/psr/psr-12/)
-[![Strict Types](https://img.shields.io/badge/PHP-strict__types-1-informational.svg)](#)
-[![Laraxot Modules](https://img.shields.io/badge/Architecture-Modular-purple.svg)](#)
-[![FixCity Platform](https://img.shields.io/badge/Platform-FixCity-008758.svg)](#)
+**TwentyOne** è un pacchetto Composer autonomo (`laraxot/theme_twentyone_fila5`) che fornisce un tema front-office per applicazioni Laravel basate su pagine Folio e Blade, con integrazione Filament per le parti admin. È una variante tematica indipendente: l'applicazione ospitante fornisce contenuti, configurazione e integrazioni di dominio.
 
-> **Tema alternativo Laraxot.** Base Filament/Livewire per scenari secondari e legacy parity.
+## Cosa fa
 
----
+- **Tema front-office Laravel**: pagine Blade/Folio (incluso lo shell dinamico `[container0]`), layout di header/footer e componenti riutilizzabili.
+- **Integrazione Filament**: dipendenze `filament/filament`, `filament/tables` e `filament/forms` per le superfici admin dell'applicazione ospitante.
+- **Internazionale**: cataloghi di traduzione multipli sotto `lang/` (tra cui `it`, `en`, `de`, `es`).
+- **Asset Vite**: build degli asset in `public/` del pacchetto (`npm run build`, `npm run dev` per il watch).
+- **Documentazione estesa**: guida tecnica, indice per argomento e decisioni architetturali in `docs/`.
 
-title: "README"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "README"
-issues: []
-discussions: []
-## Perché esiste
+## Installazione
 
-Variante architetturale e riferimento storico nel monorepo.
+Il tema è installato come dipendenza Composer nell'applicazione ospitante:
 
-## Superpoteri
+```bash
+composer require laraxot/theme_twentyone_fila5
+```
 
-- Layout e componenti Filament
-- Documentazione PHPStan/wiki
-- Pattern riusabili cross-tema
-- Integrazione moduli Xot
+Poi si attiva il tema nella configurazione dell'applicazione e si compilano gli asset:
 
-## Certificazioni
+```bash
+npm install
+npm run build   # output in public/
+npm run dev     # watch durante lo sviluppo
+```
 
-| Certificazione | Stato |
-|----------------|-------|
-| PHPStan livello 10 | Target progetto |
-| `declare(strict_types=1)` | Su nuovo codice PHP |
-| Filament 5 + XotBase | Admin enterprise |
-| Test PHPUnit / Pest | Suite modulo |
-| Documentazione wiki | Cartella `docs/` |
+## Storia del pacchetto
 
-## Vuoi entrare nel team?
-
-Esplora **varianti tema** senza perdere le convenzioni.
-
-Stack frontoffice: **Tailwind · Alpine · Lit · DaisyUI · Flowbite · Filament v5** — vedi [STORY-133](../../../../docs/stories/STORY-133-frontend-stack-religion-tailwind-alpine-lit.md).
-
----
+TwentyOne è una variante tematica del catalogo Laraxot, mantenuta come pacchetto autonomo e separato dai temi Sixteen e Civic. Non è una dipendenza degli altri temi: ogni applicazione ospitante sceglie il tema che preferisce.
 
 ## Documentazione
 
-| Lingua | Link |
-|--------|------|
-| 🇮🇹 Presentazione | Questo file (`README.md`) |
-| 🇬🇧 Business card | [docs/readme-en.md](./docs/readme-en.md) |
-| 📚 Wiki tecnica | [./docs/wiki/](./docs/) |
+- [Guida tecnica del tema](docs/README.md)
+- [Indice della documentazione](docs/index.md)
+- [Panoramica in inglese](docs/readme-en.md)
+- [Decisioni architetturali (ADR)](docs/adr/README.md)
+- [Contratti](docs/contracts/README.md)
 
----
+## Sviluppo e contributi
 
-**Tema** `twentyone` · **Laraxot** · **FixCity Platform** · PHPStan 10 · Filament 5
+- Lavoro sul branch **`dev`**; i commit seguono [Conventional Commits](https://www.conventionalcommits.org/) e citano sempre il numero dell'issue GitHub (`#N`) nel titolo o nel corpo.
+- Le modifiche vanno verificate con i test del tema nel contesto dell'applicazione ospitante (`tests/` usa Orchestra Testbench).
+- Le pull request sono benvenute.
+
+**Licenza:** [MIT](LICENSE)

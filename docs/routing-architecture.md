@@ -1,15 +1,3 @@
----
-title: "routing architecture"
-type: note
-tags: [documentation]
-created: 2026-09-26
-updated: 2026-09-26
-qmd: "routing architecture"
-issues: []
-discussions: []
-status: draft
----
-
 # TwentyOne Theme — Routing Architecture
 
 ## The theme is the sole front-office
@@ -39,7 +27,7 @@ Modules provide logic and components — the theme decides how to render them.
 
 ## Route names
 
-Vedi [route-names-philosophy.md](route-names-philosophy.md) per convenzioni e uso.
+Vedi [route-names-philosophy.md](../archive/docs-legacy/root/route-names-philosophy.md) per convenzioni e uso.
 
 ## Why modules must NOT have conflicting Folio pages
 
