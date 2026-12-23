@@ -15,7 +15,7 @@
     }
 @endphp
 <nav aria-label="{{ __('pub_theme::headernav.mobile_nav') }}"
-    class="fixed inset-x-0 bottom-0 z-50 flex justify-around gap-2 p-2 px-2 transition-transform duration-500 bg-white border-t border-gray-200 md:hidden dark:bg-gray-900 dark:border-gray-700"
+    class="mobile-tabs fixed inset-x-0 bottom-0 z-50 flex justify-around gap-2 p-2 px-2 transition-transform duration-500 bg-white border-t border-gray-200 md:hidden dark:bg-gray-900 dark:border-gray-700"
     x-data :class="$store.scrollingup && 'translate-y-full'">
     @foreach ($tabs as $tab)
         @php($current = rtrim(request()->url(), '/') === rtrim(strtok($tab['href'], '?'), '/'))

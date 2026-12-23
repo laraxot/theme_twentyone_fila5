@@ -23,6 +23,20 @@ final class FolioPageMountContractPhpUnitTest extends TestCase
         $this->themeRoot = dirname(__DIR__, 2);
     }
 
+    public function test_cms_blocks_used_by_public_pages_are_available(): void
+    {
+        foreach (['paragraph/prose', 'contact/email', 'predict/place-bet'] as $block) {
+            self::assertFileExists($this->themeRoot.'/resources/views/components/blocks/'.$block.'.blade.php');
+        }
+    }
+
+    public function test_demo_files_are_not_folio_pages(): void
+    {
+        foreach (['pages/ciao', 'cart', 'hello', 'index-simple', 'prova', 'prova1', 'test_volt', 'todos'] as $page) {
+            self::assertFileDoesNotExist($this->themeRoot.'/resources/views/pages/'.$page.'.blade.php');
+        }
+    }
+
     public function test_container0_index_uses_filament_way_naming(): void
     {
         $indexPath = $this->themeRoot.'/resources/views/pages/[container0]/index.blade.php';

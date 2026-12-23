@@ -80,6 +80,27 @@
 
 :root {
     accent-color: #1d4ed8;
+    scroll-padding-block-start: 5rem;
+}
+
+@media (width < 48rem) {
+    :root {
+        --mobile-tabs-space: calc(5.5rem + env(safe-area-inset-bottom));
+        scroll-padding-block-end: var(--mobile-tabs-space);
+    }
+
+    body {
+        padding-block-end: var(--mobile-tabs-space);
+    }
+
+    .mobile-tabs {
+        padding-block-end: calc(0.5rem + env(safe-area-inset-bottom));
+    }
+
+    .mobile-tabs:focus-within {
+        translate: none;
+        transition: none;
+    }
 }
 
 .fi-input::placeholder {
