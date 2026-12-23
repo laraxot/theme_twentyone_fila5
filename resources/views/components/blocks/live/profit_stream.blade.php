@@ -1,19 +1,19 @@
 @props([
-    'title' => 'STREAM PROFITTI LIVE',
-    'subtitle' => 'Guarda i guadagni degli altri trader in tempo reale!',
+    'title' => 'PREVISIONI RECENTI (ESEMPI)',
+    'subtitle' => 'Esempi illustrativi in crediti virtuali senza valore reale',
     'profits' => []
 ])
 
 @php
-    // Dati di esempio per profitti in tempo reale
+    // Dati di esempio, illustrativi, in crediti virtuali senza valore reale
     $defaultProfits = [
-        ['user' => 'Marco_87', 'amount' => '+€2,847', 'market' => 'Bitcoin 100K', 'time' => '2 sec fa', 'color' => '#10B981'],
-        ['user' => 'Sofia_Trader', 'amount' => '+€1,234', 'market' => 'Elezioni USA', 'time' => '5 sec fa', 'color' => '#8B5CF6'],
-        ['user' => 'Luca_Pro', 'amount' => '+€856', 'market' => 'Tesla Stock', 'time' => '8 sec fa', 'color' => '#F59E0B'],
-        ['user' => 'Emma_Gold', 'amount' => '+€3,492', 'market' => 'ChatGPT-5', 'time' => '12 sec fa', 'color' => '#EF4444'],
-        ['user' => 'Davide_King', 'amount' => '+€678', 'market' => 'iPhone 16', 'time' => '15 sec fa', 'color' => '#06B6D4'],
-        ['user' => 'Anna_Smart', 'amount' => '+€1,897', 'market' => 'Metaverso', 'time' => '18 sec fa', 'color' => '#84CC16'],
-        ['user' => 'Paolo_99', 'amount' => '+€567', 'market' => 'Dogecoin', 'time' => '22 sec fa', 'color' => '#F97316'],
+        ['user' => 'Marco_87', 'amount' => '+2.847 crediti virtuali', 'market' => 'Bitcoin 100K', 'time' => '2 sec fa', 'color' => '#10B981'],
+        ['user' => 'Sofia_Trader', 'amount' => '+1.234 crediti virtuali', 'market' => 'Elezioni USA', 'time' => '5 sec fa', 'color' => '#8B5CF6'],
+        ['user' => 'Luca_Pro', 'amount' => '+856 crediti virtuali', 'market' => 'Tesla Stock', 'time' => '8 sec fa', 'color' => '#F59E0B'],
+        ['user' => 'Emma_Gold', 'amount' => '+3.492 crediti virtuali', 'market' => 'ChatGPT-5', 'time' => '12 sec fa', 'color' => '#EF4444'],
+        ['user' => 'Davide_King', 'amount' => '+678 crediti virtuali', 'market' => 'iPhone 16', 'time' => '15 sec fa', 'color' => '#06B6D4'],
+        ['user' => 'Anna_Smart', 'amount' => '+1.897 crediti virtuali', 'market' => 'Metaverso', 'time' => '18 sec fa', 'color' => '#84CC16'],
+        ['user' => 'Paolo_99', 'amount' => '+567 crediti virtuali', 'market' => 'Dogecoin', 'time' => '22 sec fa', 'color' => '#F97316'],
     ];
 
     $displayProfits = !empty($profits) ? $profits : $defaultProfits;
@@ -43,8 +43,8 @@
 
             <!-- Live Stats -->
             <div class="text-right">
-                <div class="text-green-400 font-black text-xl">€147,892</div>
-                <div class="text-gray-400 text-xs">Profitti oggi</div>
+                <div class="text-green-400 font-black text-xl">147.892</div>
+                <div class="text-gray-300 text-xs">Crediti virtuali assegnati oggi (esempio)</div>
             </div>
         </div>
 
@@ -64,7 +64,7 @@
                     <!-- User Details -->
                     <div>
                         <div class="text-white font-bold text-sm">{{ $profit['user'] }}</div>
-                        <div class="text-gray-400 text-xs">{{ $profit['market'] }}</div>
+                        <div class="text-gray-300 text-xs">{{ $profit['market'] }}</div>
                     </div>
                 </div>
 
@@ -73,7 +73,7 @@
                     <div class="font-black text-lg" style="color: {{ $profit['color'] }}">
                         {{ $profit['amount'] }}
                     </div>
-                    <div class="text-gray-400 text-xs">{{ $profit['time'] }}</div>
+                    <div class="text-gray-300 text-xs">{{ $profit['time'] }}</div>
                 </div>
 
                 <!-- Sparkle Effect -->
@@ -92,9 +92,9 @@
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5">
                     <path fill-rule="evenodd" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zM12.75 9a.75.75 0 00-1.5 0v2.25H9a.75.75 0 000 1.5h2.25V15a.75.75 0 001.5 0v-2.25H15a.75.75 0 000-1.5h-2.25V9z" clip-rule="evenodd" />
                 </svg>
-                <span>INIZIA A GUADAGNARE ORA</span>
+                <span>INIZIA A PREVEDERE ORA</span>
             </button>
-            <p class="text-gray-400 text-xs mt-2">Unisciti a chi sta già guadagnando!</p>
+            <p class="text-gray-300 text-xs mt-2">Solo crediti virtuali, senza valore reale.</p>
         </div>
     </div>
 </div>

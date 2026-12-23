@@ -20,7 +20,7 @@ if (!$featuredMarket) {
         'time_remaining' => '347 giorni',
         'yes_percent' => 72,
         'current_price' => '72%',
-        'volume' => '€2.4M',
+        'volume' => '2,4M crediti virtuali',
         'trend' => '+15%',
         'yes_price' => 0.72,
         'no_price' => 0.28,
@@ -36,7 +36,7 @@ $market = [
     'yes_percent' => $featuredMarket->yes_percent ?? 50,
     'yes_price' => $featuredMarket->yes_price ?? ($featuredMarket->yes_percent ?? 50) / 100,
     'no_price' => $featuredMarket->no_price ?? (100 - ($featuredMarket->yes_percent ?? 50)) / 100,
-    'volume' => $featuredMarket->volume ?? '€1M',
+    'volume' => $featuredMarket->volume ?? '1M crediti virtuali',
     'trend' => $featuredMarket->trend ?? '+0%',
     'urgency' => $featuredMarket->urgency ?? 'ATTIVO'
 ];
@@ -112,7 +112,7 @@ $market = [
   <!-- Quick Info -->
   <div class="text-center">
     <div class="text-xs text-gray-400 mb-2">
-      💸 Bet minimo €10 • ⚡ Esecuzione istantanea • 🚫 0% commissioni
+      Previsione minima 10 crediti virtuali • Crediti senza valore reale • Nessun costo in denaro
     </div>
     <div class="text-xs text-yellow-400 font-semibold">
       💡 Tip: {{ $market['yes_percent'] > 50 ? 'Mercato rialzista' : 'Mercato ribassista' }}
@@ -149,7 +149,7 @@ async function quickTrade(marketId, position) {
         const potentialWin = Math.round(betAmount * multiplier);
 
         // Show success toast with celebration
-        showSuccessToast(`🎉 Bet ${position.toUpperCase()} piazzato!\n💰 Potential win: €${potentialWin}\n⚡ Elaborazione in corso...`);
+        showSuccessToast(`Previsione ${position.toUpperCase()} registrata!\nCrediti virtuali potenziali: ${potentialWin}\nElaborazione in corso...`);
 
         // Add visual feedback
         button.classList.add('animate-pulse');

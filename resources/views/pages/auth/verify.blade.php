@@ -1,6 +1,10 @@
 <?php
 
+declare(strict_types=1);
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Livewire\Volt\Component;
+use Modules\User\Actions\Auth\ResendEmailVerificationAction;
 
 use function Laravel\Folio\{middleware, name};
 
@@ -18,16 +22,15 @@ new class extends Component
     public function resend(): mixed
     {
         $user = auth()->user();
-        if ($user === null) {
+        if (! $user instanceof MustVerifyEmail) {
             return redirect()->route('login');
         }
-        if (method_exists($user, 'hasVerifiedEmail') && $user->hasVerifiedEmail()) {
+        // Logica condivisa con gli altri temi: niente invio se l'indirizzo è già confermato.
+        if (! app(ResendEmailVerificationAction::class)->execute($user)) {
             return redirect(url(app()->getLocale()));
         }
-        if (method_exists($user, 'sendEmailVerificationNotification')) {
-            $user->sendEmailVerificationNotification();
-        }
         $this->sent = true;
+        $this->dispatch('resent');
 
         return null;
     }

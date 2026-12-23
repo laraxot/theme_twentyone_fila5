@@ -42,7 +42,7 @@
                         <span class="block tracking-widest text-center grow">Enter with Facebook</span>
                     </button> --}}
                     <a 
-                        href="{{ route('socialite.', ['provider' => 'google']) }}"
+                        href="{{ route('oauth.redirect', ['lang' => app()->getLocale(), 'provider' => 'google']) }}"
                         class="flex items-center w-full px-4 py-4 font-semibold transition-colors duration-500 border rounded-lg border-slate-400 hover:bg-white">
                         <svg xmlns="http://www.w3.org/2000/svg" width="1.18em" height="1.2em" viewBox="0 0 256 262">
                             <path fill="#4285f4" d="M255.878 133.451c0-10.734-.871-18.567-2.756-26.69H130.55v48.448h71.947c-1.45 12.04-9.283 30.172-26.69 42.356l-.244 1.622l38.755 30.023l2.685.268c24.659-22.774 38.875-56.282 38.875-96.027" />
@@ -53,7 +53,7 @@
                         <span class="block tracking-widest text-center grow">Enter with Google</span>
                     </a>
                     {{-- <a 
-                        href="{{ route('socialite.', ['provider' => 'facebook']) }}"
+                        href="{{ route('oauth.redirect', ['lang' => app()->getLocale(), 'provider' => 'facebook']) }}"
                         class="flex items-center w-full px-4 py-4 font-semibold transition-colors duration-500 border rounded-lg border-slate-400 hover:bg-white">
                         <svg xmlns="http://www.w3.org/2000/svg" width="1.4em" height="1.4em" viewBox="0 0 24 24">
                             <path class="fill-[#1977F2]" d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4z" />

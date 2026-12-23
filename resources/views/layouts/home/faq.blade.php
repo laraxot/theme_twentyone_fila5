@@ -1,4 +1,4 @@
-<section class="rounded-lg py-10 px-14 bg-white grid grid-cols-1 lg:grid-cols-[40%,60%]">
+<section class="rounded-lg py-10 px-4 sm:px-14 bg-white grid grid-cols-1 lg:grid-cols-[40%,60%]">
     <div>
         <h2 class="text-2xl text-neutral-5 mb-2 leading-10 font-semibold">
             FAQ
@@ -32,8 +32,9 @@
                         <p>
                             My_Company is a prediction market: a crowd-powered platform for
                             generating more accurate predictions about future events.
-                            Forecasters make predictions by betting on them using their
-                            choice of play money, or crypto. Our mission is to aggregate
+                            Forecasters make predictions using virtual credits
+                            that have no real-world monetary value; this is an
+                            educational platform, not gambling. Our mission is to aggregate
                             the wisdom of the crowd to generate better predictions in a
                             chaotic world. You can find out more about My_Company on our
                             <a class="text-sm text-blue-1 font-semibold inline-block">About page</a>.

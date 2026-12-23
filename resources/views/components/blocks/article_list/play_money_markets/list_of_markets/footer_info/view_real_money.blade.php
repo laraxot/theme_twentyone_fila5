@@ -1,5 +1,5 @@
 <div x-data="{ tooltip: false }" class="relative">
-    <button type="button" class="p-1.5 bg-transparent hover:bg-[#d8e6f1] rounded"
+    <button type="button" aria-label="About virtual credits" :aria-expanded="tooltip" class="grid size-11 place-items-center bg-transparent hover:bg-[#d8e6f1] rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
     @mouseover="tooltip = true" @mouseleave="tooltip = false" @click="tooltip = !tooltip">
     {{-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20" width="20px">
         <path fill="white" d="M20 10c0 5.523-4.477 10-10 10S0 15.523 0 10 4.477 0 10 0s10 4.477 10">
@@ -10,11 +10,11 @@
     </svg> --}}
     </button>
     <div x-cloak x-show.transition.origin.top="tooltip"
-        class="absolute right-0 z-10 inline-block w-[330px] bottom-11 shadow-[0_2px_8px_0_#00000026] bg-white text-sm text-[#6b6a6a] rounded-lg">
+        class="absolute right-0 z-10 inline-block w-[min(330px,calc(100vw-2rem))] bottom-11 shadow-[0_2px_8px_0_#00000026] bg-white text-sm text-[#444444] rounded-lg">
         <p class="p-4">
-            You are viewing play-money markets. To view real-money
-            markets, please click on your account balance above
-            and select real-money.
+            You are viewing educational markets that use virtual
+            credits with no real-world monetary value. Credits cannot
+            be bought, sold, or converted into money.
         </p>
         <div
             class="absolute size-3 bg-inherit rotate-45 bottom-0 translate-y-1/2 right-5 border-b border-r border-[#00000026]">

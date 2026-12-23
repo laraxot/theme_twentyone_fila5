@@ -9,7 +9,7 @@ return [
         'cta' => 'See all markets',
     ],
     'trust' => [
-        'free' => 'Free: virtual credits, no real money',
+        'free' => 'Free: virtual credits with no real-world value, no real money',
         'rules' => 'Clear rules for every market',
         'adults' => 'Adults only (18+)',
         'aria' => 'How Predict works',

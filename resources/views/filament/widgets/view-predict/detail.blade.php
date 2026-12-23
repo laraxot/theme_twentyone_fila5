@@ -258,15 +258,15 @@ $statusClasses = match($card['status_tone']) {
                     <ol class="space-y-3 text-sm">
                         <li class="flex gap-3">
                             <span class="flex h-6 w-6 items-center justify-center rounded-full bg-cyan-500/20 text-xs font-bold text-cyan-400">1</span>
-                            <span class="text-slate-300">Scegli un esito e decidi quanto puntare</span>
+                            <span class="text-slate-300">Scegli un esito e quanti crediti virtuali assegnare</span>
                         </li>
                         <li class="flex gap-3">
                             <span class="flex h-6 w-6 items-center justify-center rounded-full bg-blue-500/20 text-xs font-bold text-blue-400">2</span>
-                            <span class="text-slate-300">Se indovini ricevi 10x la puntata</span>
+                            <span class="text-slate-300">Se la previsione è corretta, ricevi crediti virtuali secondo le regole del mercato</span>
                         </li>
                         <li class="flex gap-3">
                             <span class="flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/20 text-xs font-bold text-emerald-400">3</span>
-                            <span class="text-slate-300">I crediti vengono accreditati subito</span>
+                            <span class="text-slate-300">I crediti virtuali, senza valore reale, vengono accreditati alla risoluzione</span>
                         </li>
                     </ol>
                 </div>

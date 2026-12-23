@@ -1,9 +1,9 @@
 @props([
-    'hero_title' => $title ?? 'Trasforma le Tue Previsioni in PROFITTI REALI',
-    'hero_subtitle' => $subtitle ?? 'La piattaforma #1 in Italia per trading predittivo',
-    'hero_description' => $hero_description ?? 'Investi sulle tue previsioni del futuro e guadagna quando hai ragione. Bitcoin a 100K? Elezioni politiche? Eventi sportivi? Scommettiamo che sai già cosa succederà.',
+    'hero_title' => $title ?? 'Trasforma le tue previsioni in calibrazione misurabile',
+    'hero_subtitle' => $subtitle ?? 'Prediction market educativo con crediti virtuali senza valore reale',
+    'hero_description' => $hero_description ?? 'Metti alla prova le tue previsioni sul futuro con crediti virtuali senza valore reale. Bitcoin a 100K? Elezioni politiche? Eventi sportivi? Quanto sei calibrato, davvero?',
     'cta_primary' => $cta_primary ?? [
-        'text' => 'INIZIA A GUADAGNARE',
+        'text' => 'INIZIA A PREVEDERE',
         'url' => '/register',
         'class' => 'bg-gradient-to-r from-orange-500 to-red-600 hover:from-orange-600 hover:to-red-700 text-white font-bold py-4 px-8 rounded-xl text-lg transform hover:scale-105 transition-all duration-300 shadow-2xl animate-pulse'
     ],
@@ -17,7 +17,7 @@
 <section class="relative min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-indigo-900 overflow-hidden">
     @if($background_video)
     <div class="absolute inset-0 z-0">
-        <video autoplay muted loop class="w-full h-full object-cover opacity-30">
+        <video autoplay muted loop playsinline aria-hidden="true" class="w-full h-full object-cover opacity-30">
             <source src="{{ $background_video }}" type="video/mp4">
         </video>
     </div>
@@ -58,7 +58,7 @@
                 </div>
                 <div class="text-right">
                     <div class="text-3xl font-black text-green-400">{{ $last_big_win['amount'] ?? '' }}</div>
-                    <div class="text-xs text-gray-400">VINCITA EPICA!</div>
+                    <div class="text-xs text-gray-300">VINCITA EPICA!</div>
                 </div>
             </div>
         </div>
@@ -73,16 +73,16 @@
         </div>
         <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto mt-12">
             <div class="text-center">
-                <div class="text-2xl font-black text-white">€2.4M</div>
-                <div class="text-xs text-gray-400">PAGATI OGGI</div>
+                <div class="text-2xl font-black text-white">2,4M</div>
+                <div class="text-xs text-gray-300">CREDITI VIRTUALI OGGI</div>
             </div>
             <div class="text-center">
                 <div class="text-2xl font-black text-white">47K+</div>
-                <div class="text-xs text-gray-400">UTENTI ATTIVI</div>
+                <div class="text-xs text-gray-300">UTENTI ATTIVI</div>
             </div>
             <div class="text-center">
                 <div class="text-2xl font-black text-white">94%</div>
-                <div class="text-xs text-gray-400">ACCURACY TOP</div>
+                <div class="text-xs text-gray-300">ACCURACY TOP</div>
             </div>
         </div>
     </div>

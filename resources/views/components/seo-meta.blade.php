@@ -73,7 +73,7 @@
 <!-- SEO Meta Tags -->
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}">
-<meta name="keywords" content="prediction market, betting, forecast, trading, credits, virtual currency, sports, politics, crypto">
+<meta name="keywords" content="educational prediction market, forecasting, probability, calibration, virtual credits, sports, politics, technology">
 <meta name="author" content="{{ config("app.name") }}">
 <link rel="canonical" href="{{ $url }}">
 

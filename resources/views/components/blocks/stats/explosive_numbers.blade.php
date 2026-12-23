@@ -27,9 +27,9 @@ $getDefaultStats = function() {
     return [
         [
             'id' => 'total_earnings',
-            'label' => 'Guadagni Totali',
+            'label' => 'Crediti virtuali totali',
             'value' => 2400000,
-            'display_value' => '€2.4M+',
+            'display_value' => '2,4M+',
             'icon' => '💰',
             'color' => 'green',
             'growth' => '+127%',
@@ -272,9 +272,9 @@ $subtitle = $subtitle ?? 'I risultati della nostra community';
                         <div class="text-3xl font-black text-green-600 dark:text-green-400" 
                              x-data="{ count: 0 }"
                              x-init="setInterval(() => count = Math.floor(Math.random() * 50) + 1200, 2000)">
-                            €<span x-text="count.toLocaleString()"></span>
+                            <span x-text="count.toLocaleString()"></span>
                         </div>
-                        <div class="text-sm text-gray-600 dark:text-gray-400">Guadagnati ora</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Crediti virtuali ora</div>
                     </div>
                     
                     <div class="text-center p-4 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-900/20 dark:to-cyan-900/20 rounded-xl">
@@ -302,7 +302,7 @@ $subtitle = $subtitle ?? 'I risultati della nostra community';
         <div class="text-center bg-gradient-to-r from-purple-600 to-pink-600 rounded-2xl p-12 text-white">
             <h3 class="text-3xl font-bold mb-4">Pronto a Far Parte di Questi Numeri?</h3>
             <p class="text-purple-100 mb-8 max-w-2xl mx-auto text-lg">
-                Unisciti alla community di predictor più vincente d'Italia. I numeri parlano chiaro: qui si guadagna davvero!
+                Unisciti alla community: previsioni con crediti virtuali senza valore reale, per imparare probabilità e calibrazione.
             </p>
             <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-6">
                 <a href="/register" 

@@ -103,9 +103,7 @@
             </div>
         </div>
         <div class="flex w-full items-center justify-center py-3 mb-3">
-            <a href="/m/cash-in" class="text-blue-1 font-semibold"
-                >Add real money</a
-                >
+            <span class="text-sm font-semibold text-gray-600 dark:text-gray-300">Virtual credits only — no real-world value</span>
         </div>
         <div class="px-4 mb-3">
             <div
@@ -119,7 +117,7 @@
             <div
                 class="flex justify-between items-center py-2 text-neutral-4 text-base"
                 >
-                <span>Bet Amount</span>
+                <span>Virtual credits</span>
                 <span class="font-bold text-black"
                     >100<span class="ml-1">Ooms</span></span
                     >
@@ -127,7 +125,7 @@
             <div
                 class="flex justify-between items-center py-2 text-neutral-4 text-base"
                 >
-                <span>Bet Amount</span>
+                <span>Virtual credits</span>
                 <span class="font-bold text-green-400"
                     >0<span class="ml-1">Ooms</span></span
                     >

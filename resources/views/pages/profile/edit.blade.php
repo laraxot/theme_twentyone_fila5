@@ -193,6 +193,9 @@ new class extends Component {
                 </section>
                 {{-- End Update Password Section --}}
 
+                {{-- Assistente AI: token per il server MCP (Modules/Predict/docs/mcp-server.md) --}}
+                @livewire('predict.ai-assistant-access')
+
                 <div
                     class="p-4 bg-white shadow sm:p-8 dark:bg-gray-800 sm:rounded-lg dark:bg-gray-900/50 dark:border dark:border-gray-200/10">
                     <div class="max-w-xl">

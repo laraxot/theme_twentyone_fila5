@@ -30,7 +30,9 @@ final class FolioPageMountContractPhpUnitTest extends TestCase
 
         self::assertStringContainsString("name('container0.index')", $html);
         self::assertStringContainsString("@volt('container0.index')", $html);
-        self::assertStringContainsString("\$this->pageSlug = \$container0.'.index'", $html);
+        self::assertStringContainsString("collect([\$container0.'.index', \$container0])", $html);
+        self::assertStringContainsString('Page::findUniqueBySlug($slug) !== null', $html);
+        self::assertStringContainsString('?? abort(404)', $html);
         self::assertStringNotContainsString('container0.list', $html);
         self::assertStringNotContainsString('CmsPage', $html);
     }

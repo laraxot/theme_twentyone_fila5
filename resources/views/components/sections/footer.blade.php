@@ -13,8 +13,11 @@
             <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
                 <div class="space-y-1">
                     <p class="text-sm font-semibold text-white">{{ config('app.name') }}</p>
-                    <p class="max-w-xl text-pretty text-sm text-gray-400">
+                    <p class="max-w-xl text-pretty text-sm text-gray-300">
                         {{ __('pub_theme::ui.footer_tagline') }}
+                    </p>
+                    <p class="max-w-xl text-pretty text-xs text-gray-300">
+                        {{ __('pub_theme::ui.disclaimer') }}
                     </p>
                 </div>
 

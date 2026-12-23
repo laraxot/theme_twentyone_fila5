@@ -1,33 +1,22 @@
-@php
-    use Illuminate\Support\Facades\Auth;
-    Auth::logout();
-    session()->invalidate();
-    session()->regenerateToken();
-@endphp
+<?php
 
-<x-layouts.app>
-    <div class="min-h-screen flex items-center justify-center">
-        <div class="max-w-md w-full space-y-8 p-8 bg-white rounded-lg shadow">
-            <div class="text-center">
-                <h2 class="text-2xl font-bold text-gray-900">
-                    {{ __('Logout effettuato con successo') }}
-                </h2>
-                <p class="mt-2 text-sm text-gray-600">
-                    {{ __('Verrai reindirizzato alla home page tra pochi secondi...') }}
-                </p>
-            </div>
-            <div class="mt-6">
-                <a href="{{ route('home') }}"
-                   class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                    {{ __('Torna alla Home') }}
-                </a>
-            </div>
-        </div>
+declare(strict_types=1);
+
+use function Laravel\Folio\middleware;
+
+middleware(['auth']);
+?>
+<x-layouts.app :title="__('pub_theme::headernav.logout')">
+    <div class="mx-auto max-w-md px-4 py-16 text-center">
+        <h1 class="text-2xl font-bold">{{ __('pub_theme::headernav.account') }}</h1>
+        <form method="POST" action="{{ route('logout') }}" class="mt-6">
+            @csrf
+            <button type="submit" class="inline-flex min-h-11 items-center rounded-md bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-700">
+                {{ __('pub_theme::headernav.logout') }}
+            </button>
+        </form>
+        <a href="{{ url(app()->getLocale().'/predicts') }}" class="mt-4 inline-flex min-h-11 items-center underline">
+            {{ __('pub_theme::headernav.markets') }}
+        </a>
     </div>
-
-    <script>
-        setTimeout(() => {
-            window.location.href = "{{ route('home') }}";
-        }, 3000);
-    </script>
 </x-layouts.app>

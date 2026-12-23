@@ -138,7 +138,7 @@ $colorMap = [
                     {{-- Volume Info --}}
                     @if($show_volume)
                     <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
-                        <span>Volume: €{{ number_format($market['volume'] / 1000, 1) }}K</span>
+                        <span>Volume (crediti virtuali): {{ number_format($market['volume'] / 1000, 1) }}K</span>
                         <span>{{ number_format($market['traders']) }} traders</span>
                     </div>
                     @endif

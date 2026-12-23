@@ -9,7 +9,7 @@ return [
         'cta' => 'Vedi tutti i mercati',
     ],
     'trust' => [
-        'free' => 'Gratis: crediti virtuali, niente soldi veri',
+        'free' => 'Gratis: crediti virtuali senza valore reale, niente soldi veri',
         'rules' => 'Regole chiare per ogni mercato',
         'adults' => 'Solo maggiorenni (18+)',
         'aria' => 'Come funziona Predict',

@@ -3,8 +3,8 @@
 use function Livewire\Volt\{state, computed, mount, on};
 
 state([
-    'title' => '💰 Storie di Successo Reali',
-    'subtitle' => 'Migliaia di utenti stanno già guadagnando',
+    'title' => 'Storie di calibrazione',
+    'subtitle' => 'Esempi illustrativi: si usano solo crediti virtuali senza valore reale',
     'testimonials' => [],
     'show_earnings' => true,
     'show_stats' => true,
@@ -31,15 +31,15 @@ $getDefaultTestimonials = function() {
             'username' => 'crypto_king_23',
             'avatar' => null,
             'location' => 'Milano, IT',
-            'earnings' => '€2,847',
+            'earnings' => '2.847 crediti virtuali',
             'period' => 'questo mese',
-            'testimonial' => 'Non ci credevo all\'inizio, ma in 3 settimane ho guadagnato più di quanto guadagno in un mese di lavoro! Le previsioni su Bitcoin mi hanno cambiato la vita.',
+            'testimonial' => 'Non ci credevo all\'inizio, ma in 3 settimane ho capito quanto ero poco calibrato. Le previsioni su Bitcoin mi hanno insegnato a ragionare in probabilità.',
             'rating' => 5,
             'verified' => true,
             'prediction_accuracy' => 89,
             'total_predictions' => 47,
             'join_date' => '2024-01-15',
-            'biggest_win' => '€1,200',
+            'biggest_win' => '1.200 crediti virtuali',
             'favorite_market' => 'Crypto'
         ],
         [
@@ -48,15 +48,15 @@ $getDefaultTestimonials = function() {
             'username' => 'sofia_oracle',
             'avatar' => null,
             'location' => 'Roma, IT',
-            'earnings' => '€1,923',
+            'earnings' => '1.923 crediti virtuali',
             'period' => 'questa settimana',
-            'testimonial' => 'Fantastico! Ho iniziato con €50 e ora ho un portafoglio di oltre €2000. Le elezioni USA sono state la mia miniera d\'oro!',
+            'testimonial' => 'Fantastico! Ho iniziato con pochi crediti virtuali e ora seguo le elezioni USA con previsioni molto più ragionate.',
             'rating' => 5,
             'verified' => true,
             'prediction_accuracy' => 92,
             'total_predictions' => 34,
             'join_date' => '2024-02-03',
-            'biggest_win' => '€850',
+            'biggest_win' => '850 crediti virtuali',
             'favorite_market' => 'Politica'
         ],
         [
@@ -65,15 +65,15 @@ $getDefaultTestimonials = function() {
             'username' => 'luca_analyst',
             'avatar' => null,
             'location' => 'Torino, IT',
-            'earnings' => '€3,156',
+            'earnings' => '3.156 crediti virtuali',
             'period' => 'ultimo mese',
-            'testimonial' => 'Come analista finanziario, apprezzo la qualità dei mercati. Ho triplicato il mio investimento iniziale in sole 6 settimane!',
+            'testimonial' => 'Come analista finanziario, apprezzo la qualità dei mercati. In sole 6 settimane ho migliorato molto la mia calibrazione sulle previsioni finanziarie.',
             'rating' => 5,
             'verified' => true,
             'prediction_accuracy' => 87,
             'total_predictions' => 62,
             'join_date' => '2023-12-10',
-            'biggest_win' => '€1,500',
+            'biggest_win' => '1.500 crediti virtuali',
             'favorite_market' => 'Finanza'
         ],
         [
@@ -82,15 +82,15 @@ $getDefaultTestimonials = function() {
             'username' => 'anna_predictor',
             'avatar' => null,
             'location' => 'Napoli, IT',
-            'earnings' => '€987',
+            'earnings' => '987 crediti virtuali',
             'period' => 'questa settimana',
-            'testimonial' => 'Incredibile! In soli 10 giorni ho già recuperato il mio investimento iniziale e sto continuando a guadagnare ogni giorno.',
+            'testimonial' => 'Incredibile! In soli 10 giorni ho imparato a distinguere una previsione ragionata da una semplice impressione.',
             'rating' => 5,
             'verified' => true,
             'prediction_accuracy' => 84,
             'total_predictions' => 28,
             'join_date' => '2024-03-01',
-            'biggest_win' => '€450',
+            'biggest_win' => '450 crediti virtuali',
             'favorite_market' => 'Sport'
         ]
     ];
@@ -228,9 +228,9 @@ $getDefaultTestimonials = function() {
         
         <!-- CTA Section -->
         <div class="text-center bg-gradient-to-r from-green-600 to-emerald-600 rounded-2xl p-8 text-white">
-            <h3 class="text-2xl font-bold mb-4">Pronto a Diventare il Prossimo Vincitore?</h3>
+            <h3 class="text-2xl font-bold mb-4">Pronto a misurare la tua calibrazione?</h3>
             <p class="text-green-100 mb-6 max-w-2xl mx-auto">
-                Unisciti a migliaia di utenti che stanno già guadagnando con le loro previsioni. Inizia gratis oggi stesso!
+                Unisciti alla community e fai le tue previsioni con crediti virtuali senza valore reale. Inizia gratis oggi stesso!
             </p>
             <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
                 <a href="/register" 

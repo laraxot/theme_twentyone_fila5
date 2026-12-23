@@ -3,7 +3,7 @@
 	$pos=collect($blocks)->groupBy('data.position');
 	
 	@endphp
-	<nav class="px-6 py-4 mx-auto container-xl">
+	<nav aria-label="{{ __('pub_theme::headernav.main') }}" class="px-4 py-4 mx-auto sm:px-6 container-xl">
 		<ul class="flex items-center justify-between lg:grid lg:grid-cols-3 gap-x-4">
 			<li class="flex items-center space-x-8">
 				@foreach($pos->get('left') as $block)

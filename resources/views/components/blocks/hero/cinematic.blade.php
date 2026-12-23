@@ -23,7 +23,7 @@
             <div class="max-w-3xl">
                 {{-- Etichetta sopra il titolo ("MERCATI MULTI-OPZIONE") tolta: il titolo basta da solo. --}}
 
-                <h1 class="reveal-kinetic max-w-4xl text-5xl font-black leading-[0.94] tracking-tight text-balance text-white md:text-7xl xl:text-[5.5rem]" data-kinetic-block="fade-up" data-kinetic-delay="80">
+                <h1 class="reveal-kinetic mt-6 max-w-4xl text-5xl font-black leading-[0.94] tracking-tight text-balance text-white md:text-7xl xl:text-[5.5rem]" data-kinetic-block="fade-up" data-kinetic-delay="80">
                     {{ $hero['title'] }}
                 </h1>
 

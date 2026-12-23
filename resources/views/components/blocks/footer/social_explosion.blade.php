@@ -37,11 +37,11 @@ mount(function ($data = []) {
 
 $getRecentWinners = function() {
     return [
-        ['user' => 'CryptoKing_23', 'amount' => '€2,847', 'time' => '2 min fa'],
-        ['user' => 'Sofia_Oracle', 'amount' => '€1,923', 'time' => '5 min fa'],
-        ['user' => 'Marco_Predictor', 'amount' => '€3,156', 'time' => '8 min fa'],
-        ['user' => 'Anna_Winner', 'amount' => '€987', 'time' => '12 min fa'],
-        ['user' => 'Luca_Analyst', 'amount' => '€1,445', 'time' => '15 min fa']
+        ['user' => 'CryptoKing_23', 'amount' => '2.847 crediti virtuali', 'time' => '2 min fa'],
+        ['user' => 'Sofia_Oracle', 'amount' => '1.923 crediti virtuali', 'time' => '5 min fa'],
+        ['user' => 'Marco_Predictor', 'amount' => '3.156 crediti virtuali', 'time' => '8 min fa'],
+        ['user' => 'Anna_Winner', 'amount' => '987 crediti virtuali', 'time' => '12 min fa'],
+        ['user' => 'Luca_Analyst', 'amount' => '1.445 crediti virtuali', 'time' => '15 min fa']
     ];
 };
 
@@ -111,14 +111,14 @@ $getRecentWinners = function() {
                             <h3 class="text-2xl font-bold">PredictFuture</h3>
                         </div>
                         <p class="text-gray-300 mb-6 max-w-md">
-                            La piattaforma leader per previsioni intelligenti. Unisciti a migliaia di utenti che stanno già guadagnando prevedendo il futuro.
+                            Piattaforma educativa per previsioni ragionate, con crediti virtuali senza valore reale. Unisciti alla community e misura la tua calibrazione.
                         </p>
                         
                         <!-- Quick Stats -->
                         <div class="grid grid-cols-3 gap-4 mb-6">
                             <div class="text-center">
-                                <div class="text-2xl font-bold text-green-400">€2.4M+</div>
-                                <div class="text-xs text-gray-400">Pagati</div>
+                                <div class="text-2xl font-bold text-green-400">2,4M+</div>
+                                <div class="text-xs text-gray-300">Crediti virtuali assegnati</div>
                             </div>
                             <div class="text-center">
                                 <div class="text-2xl font-bold text-blue-400">12K+</div>
@@ -133,11 +133,12 @@ $getRecentWinners = function() {
                         <!-- Newsletter -->
                         <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
                             <h4 class="font-semibold mb-2">🚀 Newsletter VIP</h4>
-                            <p class="text-sm text-gray-300 mb-3">Ricevi previsioni esclusive e bonus</p>
+                            <p class="text-sm text-gray-300 mb-3">Ricevi aggiornamenti sui mercati e contenuti educativi</p>
                             <div class="flex">
-                                <input type="email" placeholder="La tua email" 
-                                       class="flex-1 px-3 py-2 bg-white/20 border border-white/30 rounded-l-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500">
-                                <button class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-r-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200">
+                                <label class="sr-only" for="newsletter-email-social">La tua email</label>
+                                <input id="newsletter-email-social" type="email" autocomplete="email" placeholder="La tua email"
+                                       class="min-h-11 min-w-0 flex-1 px-3 py-2 bg-white/20 border border-white/30 rounded-l-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-purple-500">
+                                <button type="submit" class="min-h-11 px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 rounded-r-lg hover:from-purple-700 hover:to-pink-700 transition-all duration-200">
                                     Iscriviti
                                 </button>
                             </div>

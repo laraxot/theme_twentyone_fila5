@@ -16,6 +16,7 @@ return [
     'login' => 'Log in',
     'logout' => 'Log out',
     'user_menu' => 'User menu',
+    'assistant' => 'Assistant',
     'my_data' => 'My details',
     'credits_aria' => ':credits virtual credits: open wallet',
 ];

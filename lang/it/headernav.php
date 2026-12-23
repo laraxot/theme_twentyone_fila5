@@ -16,6 +16,7 @@ return [
     'login' => 'Accedi',
     'logout' => 'Esci',
     'user_menu' => 'Menu utente',
+    'assistant' => 'Assistente',
     'my_data' => 'I miei dati',
     'credits_aria' => ':credits crediti virtuali: apri il portafoglio',
 ];

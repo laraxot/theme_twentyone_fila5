@@ -1,6 +1,6 @@
 @props([
     'title' => '🔥 SFIDA VIRALE DEL GIORNO',
-    'subtitle' => 'Completa la sfida e vinci premi esclusivi!',
+    'subtitle' => 'Completa la sfida e accumula crediti virtuali senza valore reale!',
     'challenge' => null
 ])
 

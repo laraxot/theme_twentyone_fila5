@@ -52,6 +52,12 @@
 					<span>{{ __('pub_theme::headernav.my_data') }}</span>
 				</a>
 			</li>
+			<li>
+				<a href="{{ url(app()->getLocale().'/assistente') }}" class="flex items-center p-2 space-x-2 transition-colors rounded hover:text-blue-500 hover:bg-white">
+					<x-heroicon-o-chat-bubble-left-right class="size-6" />
+					<span>{{ __('pub_theme::headernav.assistant') }}</span>
+				</a>
+			</li>
 			@else
 			<li class="block lg:hidden">
 				<a href="{{route('register')}}" class="flex items-center p-2 space-x-2 text-blue-500 transition-colors rounded hover:text-blue-600 hover:bg-white">

@@ -8,7 +8,7 @@
 		</h1>
 		{{-- <div class="flex items-center gap-2.5">
 			<p class="text-base font-roboto text-neutral-5">
-				Our ranking consider the profit and loss only
+				Our ranking considers virtual-credit scores only
 			</p>
 			<div class="flex items-center gap-2.5">
 				<div
@@ -200,7 +200,7 @@
 						</div>
 						<div class="flex justify-between items-center">
 							<p class="text-neutral-3 text-sm font-medium font-roboto">
-								Lifetime profit
+								Lifetime virtual-credit score
 							</p>
 							<p class="text-sm">
 								<span class="text-neutral-4 font-semibold">0.00</span>

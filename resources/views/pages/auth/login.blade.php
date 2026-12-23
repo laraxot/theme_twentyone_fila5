@@ -1,9 +1,30 @@
+<?php
+
+declare(strict_types=1);
+
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+use Modules\User\Actions\Auth\GetPostLoginUrlAction;
+
+use function Laravel\Folio\render;
+
+// Chi ha già fatto l'accesso non ha nulla da fare qui: va alla pagina d'arrivo del sito (auth.post_login_path),
+// come nel tema Sixteen. Prima il modulo di accesso si mostrava anche a un utente già entrato.
+render(function (View $view): View|RedirectResponse {
+    if (Auth::check()) {
+        return redirect()->to(app(GetPostLoginUrlAction::class)->execute());
+    }
+
+    return $view;
+});
+?>
 <x-layouts.app :title="__('pub_theme::headernav.login')">
     <div class="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-100 flex items-center justify-center p-4 relative overflow-hidden">
         <!-- Elegant Pastel Swallows Background -->
-        <div class="absolute inset-0">
+        <div class="absolute inset-0 login-swallows" aria-hidden="true">
             <!-- Swallow 1 - Elegant Pastel Blue -->
-            <svg class="absolute w-8 h-5 text-sky-300/50 animate-swallow-1 swallow-track" data-swallow="1" viewBox="0 0 100 60">
+            <svg class="absolute w-8 h-5 text-sky-300/50 animate-swallow-1" viewBox="0 0 100 60">
                 <!-- Body -->
                 <ellipse cx="70" cy="30" rx="6" ry="2" fill="currentColor">
                     <animate attributeName="cy" values="30;28;30" dur="1.2s" repeatCount="indefinite"/>
@@ -32,7 +53,7 @@
             </svg>
             
             <!-- Swallow 2 - Elegant Pastel Cyan -->
-            <svg class="absolute w-6 h-4 text-cyan-300/45 animate-swallow-2 swallow-track" data-swallow="2" viewBox="0 0 100 60">
+            <svg class="absolute w-6 h-4 text-cyan-300/45 animate-swallow-2" viewBox="0 0 100 60">
                 <!-- Body -->
                 <ellipse cx="65" cy="25" rx="4.5" ry="1.8" fill="currentColor">
                     <animate attributeName="cy" values="25;23;25" dur="1.4s" repeatCount="indefinite"/>
@@ -61,7 +82,7 @@
             </svg>
             
             <!-- Swallow 3 - Elegant Pastel Blue -->
-            <svg class="absolute w-7 h-4 text-blue-200/40 animate-swallow-3 swallow-track" data-swallow="3" viewBox="0 0 100 60">
+            <svg class="absolute w-7 h-4 text-blue-200/40 animate-swallow-3" viewBox="0 0 100 60">
                 <!-- Body -->
                 <ellipse cx="68" cy="35" rx="5" ry="2.2" fill="currentColor">
                     <animate attributeName="cy" values="35;33;35" dur="1.1s" repeatCount="indefinite"/>
@@ -90,7 +111,7 @@
             </svg>
             
             <!-- Swallow 4 - Elegant Pastel Azure -->
-            <svg class="absolute w-5 h-3 text-azure-300/35 animate-swallow-4 swallow-track" data-swallow="4" viewBox="0 0 100 60">
+            <svg class="absolute w-5 h-3 text-azure-300/35 animate-swallow-4" viewBox="0 0 100 60">
                 <!-- Body -->
                 <ellipse cx="60" cy="20" rx="3.5" ry="1.5" fill="currentColor">
                     <animate attributeName="cy" values="20;18;20" dur="1.3s" repeatCount="indefinite"/>
@@ -119,7 +140,7 @@
             </svg>
             
             <!-- Swallow 5 - Elegant Pastel Sky -->
-            <svg class="absolute w-9 h-5 text-sky-200/30 animate-swallow-5 swallow-track" data-swallow="5" viewBox="0 0 100 60">
+            <svg class="absolute w-9 h-5 text-sky-200/30 animate-swallow-5" viewBox="0 0 100 60">
                 <!-- Body -->
                 <ellipse cx="72" cy="40" rx="7" ry="2.8" fill="currentColor">
                     <animate attributeName="cy" values="40;38;40" dur="1s" repeatCount="indefinite"/>
@@ -167,7 +188,16 @@
             <!-- Login Card -->
             <div class="bg-white/80 backdrop-blur-sm border border-white/20 rounded-2xl shadow-xl p-8">
                 @livewire(\Modules\User\Filament\Widgets\Auth\LoginWidget::class)
-                
+
+                {{-- Accesso con Google/Microsoft/GitHub del modulo User: i pulsanti compaiono solo per i provider
+                     configurati (chiavi in .env o nel pannello «Accesso con i social»), altrimenti non si vede nulla.
+                     Il ritorno dal provider è la pagina auth/login/[provider]/callback del tema. --}}
+                @if (config('services.google.client_id') || config('services.microsoft.client_id') || config('services.github.client_id'))
+                    <div class="mt-6">
+                        @livewire(\Modules\User\Filament\Widgets\Auth\SocialLoginWidget::class)
+                    </div>
+                @endif
+
                 {{-- Prima qui c'erano pulsanti "Google" e "Twitter" senza alcuna funzione: rimossi.
                      Al loro posto il recupero password, che mancava del tutto. --}}
                 <div class="mt-4 text-center">
@@ -190,42 +220,6 @@
     </div>
 
     <style>
-        /* Smooth transitions */
-        * {
-            transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
-            transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-            transition-duration: 200ms;
-        }
-
-        /* Custom scrollbar */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-
-        ::-webkit-scrollbar-track {
-            background: rgba(0, 0, 0, 0.05);
-        }
-
-        ::-webkit-scrollbar-thumb {
-            background: rgba(0, 0, 0, 0.2);
-            border-radius: 3px;
-        }
-
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 0, 0, 0.3);
-        }
-
-        /* Focus styles */
-        input:focus, button:focus {
-            outline: none;
-        }
-
-        /* Glassmorphism effect */
-        .backdrop-blur-sm {
-            backdrop-filter: blur(8px);
-            -webkit-backdrop-filter: blur(8px);
-        }
-
         /* Elegant pastel swallow flight animations */
         @keyframes swallow-1 {
             0% { 
@@ -382,89 +376,10 @@
             animation-delay: 20s;
         }
 
-        /* Mouse tracking effect */
-        .swallow-track {
-            transition: transform 0.3s ease-out;
-        }
-
-        .swallow-track:hover {
-            transform: scale(1.1);
+        @media (prefers-reduced-motion: reduce) {
+            .login-swallows {
+                display: none;
+            }
         }
     </style>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const swallows = document.querySelectorAll('.swallow-track');
-            let mouseX = 0;
-            let mouseY = 0;
-            let isMouseMoving = false;
-            let mouseTimeout;
-
-            // Track mouse movement
-            document.addEventListener('mousemove', function(e) {
-                mouseX = e.clientX;
-                mouseY = e.clientY;
-                isMouseMoving = true;
-                
-                // Clear previous timeout
-                clearTimeout(mouseTimeout);
-                
-                // Set timeout to stop tracking after mouse stops moving
-                mouseTimeout = setTimeout(() => {
-                    isMouseMoving = false;
-                    // Reset all swallows to their original positions
-                    swallows.forEach(swallow => {
-                        swallow.style.transform = '';
-                    });
-                }, 1000);
-            });
-
-            // Animate swallows following mouse
-            function animateSwallows() {
-                if (isMouseMoving) {
-                    swallows.forEach((swallow, index) => {
-                        const rect = swallow.getBoundingClientRect();
-                        const swallowCenterX = rect.left + rect.width / 2;
-                        const swallowCenterY = rect.top + rect.height / 2;
-                        
-                        // Calculate distance from mouse
-                        const deltaX = mouseX - swallowCenterX;
-                        const deltaY = mouseY - swallowCenterY;
-                        const distance = Math.sqrt(deltaX * deltaX + deltaY * deltaY);
-                        
-                        // Only move swallows if they're within a certain range
-                        if (distance < 200) {
-                            // Calculate movement based on distance and swallow index
-                            const moveX = (deltaX * 0.1) / (index + 1);
-                            const moveY = (deltaY * 0.08) / (index + 1);
-                            
-                            // Apply subtle movement
-                            swallow.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
-                        } else {
-                            // Gradually return to original position
-                            swallow.style.transform = '';
-                        }
-                    });
-                }
-                
-                requestAnimationFrame(animateSwallows);
-            }
-
-            // Start animation
-            animateSwallows();
-
-            // Add hover effect for individual swallows
-            swallows.forEach(swallow => {
-                swallow.addEventListener('mouseenter', function() {
-                    this.style.transform = 'scale(1.2)';
-                    this.style.opacity = '0.8';
-                });
-                
-                swallow.addEventListener('mouseleave', function() {
-                    this.style.transform = '';
-                    this.style.opacity = '';
-                });
-            });
-        });
-    </script>
 </x-layouts.app>

@@ -8,7 +8,7 @@
 @if($ratings->isNotEmpty())
 <div class="w-full py-8">
     <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
-        {{ __('predict::list.outcomes.heading') ?: 'Scegli il tuo vincitore' }}
+        {{ __('predict::list.outcomes.heading') ?: 'Scegli l’esito che ritieni più probabile' }}
     </h3>
     
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4">

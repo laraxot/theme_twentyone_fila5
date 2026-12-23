@@ -103,7 +103,7 @@
                                             </svg>
                                             <span
                                                 class="text-sm text-neutral-3"
-                                                x-text="market.wagers_count_canonical+' in real money'"
+                                                x-text="market.wagers_count_canonical+' with virtual credits'"
                                                 ></span>
                                         </div>
                                     </div>
@@ -153,8 +153,8 @@
                                         </svg>
                                         <span
                                             class="text-sm text-neutral-3"
-                                            x-text="market.wagers_count_canonical+' in real money'"
-                                            >3 in real money</span
+                                            x-text="market.wagers_count_canonical+' with virtual credits'"
+                                            >3 with virtual credits</span
                                             >
                                     </div>
                                 </div>
@@ -362,7 +362,7 @@
                                             </svg>
                                             <span
                                                 class="text-sm text-neutral-3"
-                                                x-text="market.wagers_count_canonical+' in real money'"
+                                                x-text="market.wagers_count_canonical+' with virtual credits'"
                                                 ></span>
                                         </div>
                                     </div>
@@ -412,8 +412,8 @@
                                         </svg>
                                         <span
                                             class="text-sm text-neutral-3"
-                                            x-text="market.wagers_count_canonical+' in real money'"
-                                            >3 in real money</span
+                                            x-text="market.wagers_count_canonical+' with virtual credits'"
+                                            >3 with virtual credits</span
                                             >
                                     </div>
                                 </div>

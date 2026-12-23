@@ -1,13 +1,14 @@
 {
     "name": "laraxot/theme_twentyone_fila5",
-    "description": "",
+    "description": "TwentyOne front-office theme for SixSeven Predict: educational prediction market with virtual credits that have no real-world monetary value.",
     "keywords": [
         "laraxot",
         "laravel",
         "filament",
         "theme_twentyone",
-        "Laravel",
-        "Ticket module"
+        "prediction-market",
+        "educational",
+        "virtual-credits"
     ],
     "homepage": "https://github.com/laraxot/theme_twentyone_fila5",
     "license": "MIT",

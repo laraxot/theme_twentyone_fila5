@@ -53,9 +53,9 @@
                 </div>
                 <div class="text-center" data-kinetic-counter="{{ $stats['volume'] ?? 0 }}" data-kinetic-duration="2000">
                     <div class="text-3xl md:text-4xl font-bold text-purple-400">
-                        <span class="counter-value" data-prefix="€" data-suffix="K">0</span>
+                        <span class="counter-value" data-prefix="" data-suffix="K">0</span>
                     </div>
-                    <div class="text-sm md:text-base text-slate-400 mt-1">Volume Trading</div>
+                    <div class="text-sm md:text-base text-slate-400 mt-1">Crediti virtuali movimentati</div>
                 </div>
             </div>
             

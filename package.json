@@ -7,8 +7,7 @@
     "scripts": {
         "dev": "vite",
         "build": "vite build",
-        "watch": "vite build --watch",
-        "copy": "echo 'Non serve: public_html/themes/TwentyOne e un symlink a Themes/TwentyOne/public (php artisan xot:theme-link --theme=TwentyOne)'"
+        "watch": "vite build --watch"
     },
     "devDependencies": {
         "@alpinejs/focus": "^3.14.9",

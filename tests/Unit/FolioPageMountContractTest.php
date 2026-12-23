@@ -14,7 +14,8 @@ test('container0 pages usano mount lineare e name filament way', function (): vo
 
     expect($html)->toContain("name('container0.index')");
     expect($html)->toContain("@volt('container0.index')");
-    expect($html)->toContain("\$this->pageSlug = \$container0.'.index'");
+    expect($html)->toContain("collect([\$container0.'.index', \$container0])");
+    expect($html)->toContain('Page::findUniqueBySlug($slug) !== null', '?? abort(404)');
     expect($html)->not->toContain('container0.list');
     expect($html)->not->toContain('CmsPage');
     expect($html)->not->toContain('resolveHomeTitle');

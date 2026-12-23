@@ -2,10 +2,24 @@
 
 declare(strict_types=1);
 
-use function Laravel\Folio\{middleware, name};
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+use Modules\User\Actions\Auth\GetPostLoginUrlAction;
 
-middleware(['guest']);
+use function Laravel\Folio\{name, render};
+
 name('register');
+
+// Non il middleware `guest`: rimanda a route('dashboard'), che nel front office non è la pagina giusta.
+// Chi ha già fatto l'accesso va alla pagina d'arrivo del sito (auth.post_login_path), come nel tema Sixteen.
+render(function (View $view): View|RedirectResponse {
+    if (Auth::check()) {
+        return redirect()->to(app(GetPostLoginUrlAction::class)->execute());
+    }
+
+    return $view;
+});
 
 /*
  * Registrazione giocatore: stessa grafica della pagina di accesso.
