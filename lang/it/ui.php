@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'contact_unavailable' => 'Il contatto via email è temporaneamente indisponibile. Riprova più tardi.',
     'skip_to_content' => 'Salta al contenuto',
     'skip_to_footer' => 'Salta al footer',
     'toggle_theme' => 'Cambia tema scuro/chiaro',

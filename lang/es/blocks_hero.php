@@ -16,7 +16,7 @@ return [
         ],
         'empty' => [
             'title' => 'Ningún mercado visual disponible',
-            'message' => 'Rellena la base de datos con mercados de varios resultados y activa `show_on_homepage` para ver aquí los mejores.',
+            'message' => 'Aquí aparecerán los mercados destacados con varias opciones.',
         ],
     ],
     'compact' => [

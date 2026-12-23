@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 return [
+    'contact_unavailable' => 'Email support is temporarily unavailable. Please try again later.',
     'skip_to_content' => 'Skip to content',
     'skip_to_footer' => 'Skip to footer',
     'toggle_theme' => 'Toggle dark/light theme',

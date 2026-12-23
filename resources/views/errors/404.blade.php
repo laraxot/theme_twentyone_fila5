@@ -10,6 +10,11 @@ name('404');
 ?>
 @php($l = app()->getLocale())
 <x-layouts.app :title="__('pub_theme::404.title')" :description="__('pub_theme::404.meta')">
+    {{-- Livewire inietta automaticamente Alpine solo nelle risposte HTTP 200. --}}
+    @push('scripts')
+        @livewireScripts
+    @endpush
+
     <div class="flex min-h-[80vh] items-center justify-center bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 px-4 py-16">
         <div class="mx-auto max-w-2xl text-center">
             <div class="relative mb-8" aria-hidden="true">

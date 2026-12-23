@@ -16,7 +16,7 @@ return [
         ],
         'empty' => [
             'title' => 'Kein visueller Markt verfügbar',
-            'message' => 'Füllen Sie die Datenbank mit Multi-Outcome-Märkten und aktivieren Sie `show_on_homepage`, um hier die besten zu sehen.',
+            'message' => 'Hier erscheinen ausgewählte Märkte mit mehreren Antwortmöglichkeiten.',
         ],
     ],
     'compact' => [

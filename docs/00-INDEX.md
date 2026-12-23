@@ -4,7 +4,7 @@ type: index
 status: active
 tags: [documentation]
 created: 2026-09-26
-updated: 2026-11-12
+updated: 2026-12-23
 qmd: "twentyone theme docs indice stato non usato fixcity importato progetto predict classificazione cartelle"
 issues: []
 discussions: []
@@ -47,13 +47,13 @@ Classificazione delle cartelle:
 | `predict/` (34), `kalshi-analysis/` (4) | legacy, estranea a Fixcity | analisi di prodotti di mercati di previsione |
 | `Main_files/` (36), `screenshots/` (24), `raw/` (12) | evidence | riferimenti statici e immagini; `raw/` e' immutabile |
 | `bmad/`, `phpstan/`, `i18n/`, `memories/`, `llm-wiki/`, `roadmap/`, `root-md-files/`, `outputs/` | supporto | dossier, note di processo |
-| `stories/` | canonica (cronologia BMAD) | creata il 2026-10-14: [stories/2026-10-14-docs-studio-stato-e-ingressi.story.md](stories/docs-studio-stato-e-ingressi.story.md) |
+| `stories/` | canonica (cronologia BMAD) | [Verifica degli indici](stories/docs-index-audit.story.md) |
 
 Build reale (`package.json`): `npm run build` (`vite build`, uscita in `./public` con `manifest.json`) e `npm run copy` (copia `./public/*` in `public_html/themes/TwentyOne/`, cartella oggi assente).
 
 ## Regole Strutturali
 
-- [Directory Structure Rules](../../docs/directory-structure-rules.md) - vietati `lang/lang/` e `_docs/` nei temi
+- Struttura delle cartelle - vietati `lang/lang/` e `_docs/` nei temi
 
 ## 📄 Documenti
 
@@ -87,8 +87,8 @@ Build reale (`package.json`): `npm run build` (`vite build`, uscita in `./public
 
 ## 🔗 Riferimenti
 
-- [Predict Module](../../Modules/Predict/docs/00-INDEX.md) - Main module
-- [Xot Module](../../Modules/Xot/docs/00-index.md) - Base classes
+- [Predict Module](../../../Modules/Predict/docs/00-INDEX.md) - Main module
+- [Xot Module](../../../Modules/Xot/docs/00-index.md) - Base classes
 - [AGENTS.md](../../../AGENTS.md) - Project guidelines
 
 ---

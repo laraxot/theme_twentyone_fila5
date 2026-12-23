@@ -16,7 +16,7 @@ return [
         ],
         'empty' => [
             'title' => 'No visual market available',
-            'message' => 'Populate the database with multi-outcome markets and enable `show_on_homepage` to see the best ones here.',
+            'message' => 'Featured markets with multiple options will appear here.',
         ],
     ],
     'compact' => [

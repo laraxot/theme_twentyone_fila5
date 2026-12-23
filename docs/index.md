@@ -15,7 +15,7 @@ rinominato o cancellato: i documenti duplicati o superati sono raggruppati in
 Indici correlati gia' esistenti (non sostituiti da questo file):
 - [00-INDEX.md](./00-INDEX.md) — indice storico precedente, per argomento architettura/Filament/GSAP
 - [wiki/index.md](./wiki/index.md) — second brain / wiki LLM del tema (concepts, entities, decisions, rules...)
-- [raw/index.md](./raw/index.md) — layer "raw" (fonti immutabili) e regola raw vs wiki
+- [raw/index.md](wiki/reference/raccolta-funzionalita.md#index-227028dd74) — layer "raw" (fonti immutabili) e regola raw vs wiki
 - [predict/README.md](./predict/README.md) — indice della documentazione Predict specifica del tema
 - [phpstan/README.md](./phpstan/README.md) — nota su errori Vite manifest (vedi anche sezione Build)
 
@@ -194,7 +194,7 @@ la versione corrente.
 - [concepts/](./concepts/xotbase-never-extend-filament.md) — [xotbase-never-extend-filament.md](./concepts/xotbase-never-extend-filament.md)
 - [root-txt-files/](../archive/docs-legacy/root-txt-files/untitled-note.md) — [untitled-note.md](../archive/docs-legacy/root-txt-files/untitled-note.md), [untitled-note-continued.md](../archive/docs-legacy/root-txt-files/untitled-note-continued.md) (note datate storiche)
 - [wiki/](./wiki/index.md) — second brain / wiki LLM (19 file), indice proprio in `wiki/index.md`
-- [raw/](./raw/index.md) — layer raw immutabile, indice proprio in `raw/index.md`
+- [raw/](wiki/reference/raccolta-funzionalita.md#index-227028dd74) — layer raw immutabile, indice proprio in `raw/index.md`
 
 ## Storico / da consolidare
 

@@ -82,3 +82,7 @@ Tema alternativo zen-agnostic con design kinetic, GSAP animations e integrazione
 | [twentyone-theme](./overviews/twentyone-theme.md) | Overview | Zen agnostic theme |
 
 Aggiornato: 2026-04-28
+
+## Raccolte tematiche
+
+- [Funzionalita](reference/raccolta-funzionalita.md) · 3 fonti
