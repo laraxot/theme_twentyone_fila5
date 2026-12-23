@@ -8,7 +8,7 @@
             <svg aria-hidden="true" focusable="false" class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
-            Piazza la Tua Previsione
+            {{ __('pub_theme::predict_trading_form.header.title.title') }}
         </h3>
         <p class="text-slate-300 text-sm mt-1">Previsione educativa con crediti virtuali senza valore reale</p>
     </div>
@@ -20,15 +20,15 @@
                 <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Scegli l'esito
+                {{ __('pub_theme::predict_trading_form.form.outcome_select.label') }}
             </label>
             <select 
                 id="outcome" 
                 wire:model.live="selectedOutcomeId"
                 class="w-full rounded-xl bg-slate-800/80 border border-slate-600/50 text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all py-3 px-4"
-                aria-label="Seleziona esito"
+                aria-label="{{ __('pub_theme::predict_trading_form.form.outcome_select.aria_label') }}"
             >
-                <option value="">-- Seleziona un esito --</option>
+                <option value="">{{ __('pub_theme::predict_trading_form.form.outcome_empty.label') }}</option>
                 @foreach($predict->outcomes ?? [] as $outcome)
                     <option value="{{ $outcome->id }}">
                         {{ $outcome->name }} - {{ number_format($outcome->probability ?? 0, 1) }}%
@@ -43,7 +43,7 @@
                 <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
-                Quante quote?
+                {{ __('pub_theme::predict_trading_form.form.shares_question.label') }}
             </label>
             <div class="flex gap-2 mb-3">
                 <button type="button" wire:click="$set('quantity', 10)" class="flex-1 min-h-11 py-2 px-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 bg-slate-800/50 border border-slate-600/50 text-slate-300 text-sm font-medium hover:bg-slate-700/50 hover:border-slate-500 transition-all">10</button>
@@ -58,7 +58,7 @@
                 max="1000"
                 placeholder="Oppure inserisci i crediti virtuali"
                 class="w-full rounded-xl bg-slate-800/80 border border-slate-600/50 text-white focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all py-3 px-4"
-                aria-label="Quantità quote"
+                aria-label="{{ __('pub_theme::predict_trading_form.form.shares_quantity.aria_label') }}"
             />
         </div>
         
@@ -69,7 +69,7 @@
                     <svg aria-hidden="true" focusable="false" class="w-4 h-4 text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                     </svg>
-                    Costo per quota:
+                    {{ __('pub_theme::predict_trading_form.form.price_per_share.label') }}
                 </span>
                 <span class="text-white font-semibold">{{ number_format($pricePerShare ?? 0, 2) }} Credits</span>
             </div>
@@ -131,7 +131,7 @@
         {{-- Loading State --}}
         <div wire:loading wire:target="placeOrder" class="text-center py-2">
             <div class="inline-block animate-spin rounded-full h-5 w-5 border-b-2 border-emerald-500"></div>
-            <span class="ml-2 text-slate-400 text-sm">Elaborazione...</span>
+            <span class="ml-2 text-slate-400 text-sm">{{ __('pub_theme::predict_trading_form.form.processing.message') }}</span>
         </div>
         
         {{-- Error Message --}}

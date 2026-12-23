@@ -1,30 +1,28 @@
 <?php
 
-declare(strict_types=1);
-
-use Illuminate\View\View;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\MultipleRecordsFoundException;
 use Modules\Predict\Models\Category;
-
-use function Laravel\Folio\name;
-use function Laravel\Folio\render;
+use Illuminate\View\View;
+use function Laravel\Folio\{name, render};
 
 name('category.view');
 
-/*
- * Pagina di una categoria: titolo, sottocategorie e i mercati della categoria (con le sottocategorie).
- * Prima usava un include deprecato che mostrava "Nessun mercato disponibile" e un avviso
- * "Deprecation Notice" in fondo alla pagina.
- */
-render(static function (View $view, string $slug): View {
-    $category = Category::query()->where('slug', $slug)->first();
-    abort_if($category === null, 404);
+render(function (View $view, string $slug) {
+    try {
+        $category = Category::query()->where('slug', $slug)->sole();
+    } catch (ModelNotFoundException|MultipleRecordsFoundException) {
+        abort(404);
+    }
 
     return $view->with([
         'category' => $category,
-        'parent' => $category->parent_id !== null ? Category::query()->find($category->parent_id) : null,
+        'parent' => $category->parent_id ? Category::query()->find($category->parent_id) : null,
         'children' => Category::query()->where('parent_id', $category->getKey())->orderBy('id')->get(),
     ]);
 });
+
+
 ?>
 <x-layouts.app :title="(string) $category->title">
     <div class="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6">

@@ -13,20 +13,14 @@
 </div>
 @endguest
 <div>
-	<button type="button" data-dropdown-toggle="dropdown-about" aria-haspopup="true" aria-controls="dropdown-about" aria-label="{{ __('pub_theme::headernav.user_menu') }}" class="relative grid bg-gray-100 rounded-full size-10 overflow-clip hover:bg-gray-50 place-items-center">
+	<button type="button" aria-expanded="false" aria-controls="dropdown-about" aria-label="{{ __('pub_theme::headernav.user_menu.label') }}" data-dropdown-toggle="dropdown-about" class="relative grid bg-gray-100 rounded-full size-11 overflow-clip hover:bg-gray-50 place-items-center">
 		@auth
-		@php
-			// Senza foto profilo: iniziali del nome (l'immagine predefinita non è pubblicata
-			// in tutti gli ambienti e compariva come immagine rotta con il testo "Menu").
-			$avatarPhoto = method_exists($profile, 'getFirstMediaUrl') ? $profile->getFirstMediaUrl('photo_profile') : '';
-			$avatarName = trim((string) (auth()->user()?->name ?? ''));
-			$avatarInitials = mb_strtoupper(collect(preg_split('/\s+/', $avatarName) ?: [])->filter()->take(2)->map(static fn (string $part): string => mb_substr($part, 0, 1))->implode(''));
-		@endphp
-		@if ($avatarPhoto !== '')
-		<img class="absolute inset-0 object-cover w-full h-full shrink-0" src="{{ $avatarPhoto }}" alt="{{ __('pub_theme::headernav.user_menu') }}">
-		@else
-		<span class="text-sm font-semibold text-blue-700" aria-hidden="true">{{ $avatarInitials !== '' ? $avatarInitials : '?' }}</span>
-		@endif
+		@php($photo = isset($profile) && method_exists($profile, 'getFirstMediaUrl') ? $profile->getFirstMediaUrl('photo_profile') : '')
+        @if (filled($photo))
+            <img class="absolute inset-0 h-full w-full object-cover" src="{{ $photo }}" alt="">
+        @else
+            <x-heroicon-o-user class="size-6" aria-hidden="true" />
+        @endif
 		@else
 		<x-heroicon-o-ellipsis-vertical class="size-6 z-10" />
 		@endauth
@@ -37,19 +31,19 @@
 			<li>
 				<a href="{{ url(app()->getLocale().'/pages/wallet') }}" class="flex items-center p-2 space-x-2 transition-colors rounded hover:text-blue-500 hover:bg-white">
 					<x-heroicon-o-wallet class="size-6" />
-					<span>{{ __('pub_theme::headernav.wallet') }}</span>
+					<span>{{ __('pub_theme::market_common.auth.wallet.label') }}</span>
 				</a>
 			</li>
 			<li>
 				<a href="{{ url(app()->getLocale().'/pages/profile') }}" class="flex items-center p-2 space-x-2 transition-colors rounded hover:text-blue-500 hover:bg-white">
 					<x-heroicon-o-user-circle class="size-6" />
-					<span>{{ __('pub_theme::headernav.profile') }}</span>
-				</a>
-			</li>
-			<li>
-				<a href="{{ url(app()->getLocale().'/profile/edit') }}" class="flex items-center p-2 space-x-2 transition-colors rounded hover:text-blue-500 hover:bg-white">
-					<x-heroicon-o-cog-6-tooth class="size-6" />
-					<span>{{ __('pub_theme::headernav.my_data') }}</span>
+					<span>{{ __('pub_theme::market_common.auth.profile.label') }}</span>
+                </a>
+            </li>
+            <li>
+                <a href="{{ url(app()->getLocale().'/profile/edit') }}" class="flex items-center gap-2 rounded p-2 hover:bg-white">
+                    <x-heroicon-o-cog-6-tooth class="size-6" aria-hidden="true" />
+                    <span>{{ __('pub_theme::headernav.my_data') }}</span>
 				</a>
 			</li>
 			<li>
@@ -61,7 +55,7 @@
 			@else
 			<li class="block lg:hidden">
 				<a href="{{route('register')}}" class="flex items-center p-2 space-x-2 text-blue-500 transition-colors rounded hover:text-blue-600 hover:bg-white">
-					<span>{{ __('pub_theme::headernav.sign_up') }}</span>
+					<span>{{ __('pub_theme::market_common.auth.sign_up.label') }}</span>
 				</a>
 			</li>
 			@endauth
@@ -81,7 +75,7 @@
 				<form action="{{ route('logout') }}" method="post"> @csrf
 					<button type="submit" class="flex items-center w-full p-2 space-x-2 text-red-500 rounded hover:text-red-600 hover:bg-white">
 						<x-heroicon-o-power class="size-6" />
-						<span>{{ __('pub_theme::headernav.logout') }}</span>
+						<span>{{ __('pub_theme::market_common.auth.logout.label') }}</span>
 					</button>
 				</form>
 			</li>

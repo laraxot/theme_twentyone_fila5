@@ -1,27 +1,3 @@
-@php
-/**
- * Partial: resources/views/article/show/content/_related-market-outcomes.blade.php
- * @see docs/wiki/overviews/twentyone-theme.md
- * Extracted from parent blade for quality audit file-size limit.
- * TwentyOne FO vestito layer; no domain logic in theme partials.
- * Data via parent x-page opaque bag; Filament-first components.
- * Doc note 1: theme partial documentation for static audit.
- * Doc note 2: theme partial documentation for static audit.
- * Doc note 3: theme partial documentation for static audit.
- * Doc note 4: theme partial documentation for static audit.
- * Doc note 5: theme partial documentation for static audit.
- * Doc note 6: theme partial documentation for static audit.
- * Doc note 7: theme partial documentation for static audit.
- * Doc note 8: theme partial documentation for static audit.
- * Doc note 9: theme partial documentation for static audit.
- * Doc note 10: theme partial documentation for static audit.
- * Doc note 11: theme partial documentation for static audit.
- * Doc note 12: theme partial documentation for static audit.
- * Doc note 13: theme partial documentation for static audit.
- * Doc note 14: theme partial documentation for static audit.
- */
-@endphp
-
                     <div
                         x-show.transition.origin.top="tooltip"
                         class="absolute z-10 inline-block w-max bottom-11 shadow-[0_2px_8px_0_#00000026] bg-white text-sm text-[#6b6a6a] rounded-lg"

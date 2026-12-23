@@ -17,10 +17,10 @@
     @foreach (['product' => $product, 'company' => $company, 'legal' => $legal] as $groupKey => $group)
         @if (!empty($group['links']))
             <div>
-                <h3 class="mb-2 text-sm font-semibold text-white">
+                <h4 class="mb-2 text-sm font-semibold text-white">
                     {{ $getLabel($group['title'] ?? $groupKey) }}
-                </h3>
-                <ul class="space-y-1">
+                </h4>
+                <ul class="space-y-2">
                     @foreach ($group['links'] as $link)
                         <li>
                             <a href="{{ $href($link['url'] ?? null) }}"

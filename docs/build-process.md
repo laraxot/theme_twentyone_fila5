@@ -25,7 +25,7 @@ cd laravel && php artisan xot:theme-link --theme=TwentyOne
 `public_html` è la document root del server: **non si cancella mai**. In `public_html/themes/` git versiona solo
 il `.gitignore` che elenca i link (`TwentyOne/` per una cartella reale, `/TwentyOne` per il link: git
 vede un symlink come un file); `Themes/TwentyOne/public/` (assets e `manifest.json`) è nel repository.
-`npm run copy` non serve più (ora stampa solo un promemoria).
+Il tema non definisce alcuno script `npm run copy`.
 
 ## Compilare
 

@@ -41,8 +41,7 @@ render(function (View $view): View|RedirectResponse {
                 <h1 class="text-2xl font-bold text-gray-900 mb-2">{{ __('pub_theme::auth.register.title') }}</h1>
                 <p class="text-gray-600 text-sm">{{ __('pub_theme::auth.register.subtitle') }}</p>
             </div>
-
-            <div class="bg-white/90 backdrop-blur-sm border border-white/20 rounded-2xl shadow-xl p-8">
+            <div class="rounded-2xl border border-white/20 bg-white/90 p-5 shadow-xl sm:p-8">
                 @livewire(\Modules\Gdpr\Filament\Widgets\Auth\RegisterWidget::class)
             </div>
         </div>

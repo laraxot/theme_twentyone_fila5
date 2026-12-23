@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-use Modules\Blog\Models\Article;
 use Illuminate\View\View;
+use Modules\Blog\Models\Article;
 use Modules\Predict\Models\Predict;
 
 use function Laravel\Folio\name;
@@ -11,17 +11,11 @@ use function Laravel\Folio\render;
 
 name('blog.index');
 
-/*
- * Elenco articoli del blog (notizie, guide). Esclude i mercati, che sono anch'essi `articles`.
- * Sostituisce la pagina d'esempio "Welcome to your new blog" (layout marketing, testi in inglese).
- */
 render(static fn (View $view): View => $view->with('posts', Article::query()
     ->where(static fn ($query) => $query->whereNull('type')->orWhere('type', '!=', Predict::class))
-    ->whereNotNull('published_at')
     ->where('published_at', '<=', now())
-    ->orderByDesc('published_at')
-    ->limit(30)
-    ->get()));
+    ->latest('published_at')
+    ->paginate(12)));
 ?>
 <x-layouts.app :title="__('pub_theme::blog.title')">
     <div class="mx-auto w-full max-w-4xl px-4 py-10 sm:px-6">
@@ -40,11 +34,12 @@ render(static fn (View $view): View => $view->with('posts', Article::query()
                     @endif
                 </article>
             @empty
-                <div class="rounded-2xl border border-dashed border-gray-300 p-10 text-center text-gray-600 dark:border-gray-600 dark:text-gray-400">
+                <div class="rounded-xl border border-dashed p-6 text-center">
                     <p>{{ __('pub_theme::blog.empty') }}</p>
-                    <a href="{{ url(app()->getLocale().'/predicts') }}" class="mt-4 inline-flex rounded-lg bg-blue-600 px-4 py-2 font-semibold text-white hover:bg-blue-700">{{ __('pub_theme::blog.go_to_markets') }}</a>
+                    <a class="inline-flex min-h-11 items-center text-blue-700 underline dark:text-blue-300" href="{{ url(app()->getLocale().'/predicts') }}">{{ __('pub_theme::blog.go_to_markets') }}</a>
                 </div>
             @endforelse
         </div>
+        {{ $posts->links() }}
     </div>
 </x-layouts.app>

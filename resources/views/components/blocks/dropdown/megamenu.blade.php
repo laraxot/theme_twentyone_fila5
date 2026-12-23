@@ -4,7 +4,8 @@ use Illuminate\Support\Facades\Cache;
 use Livewire\Volt\Component;
 
 new class extends Component {
-    public $model;
+    #[\Livewire\Attributes\Locked]
+    public string $model;
 
     public function with(): array
     {
@@ -16,12 +17,12 @@ new class extends Component {
     }
 }
 ?>
-<div>
+<div class="hidden md:block">
     @volt()
     <div>
-        <button type="button" class="flex items-center py-1.5 space-x-1 text-sm font-semibold text-gray-600 hover:text-blue-600" data-dropdown-toggle="dropdown-markets" aria-haspopup="true" aria-controls="dropdown-markets" aria-expanded="false">
+        <button class="flex items-center space-x-1 text-sm font-semibold text-gray-600 hover:text-blue-600" data-dropdown-toggle="dropdown-markets">
             <x-heroicon-o-globe-europe-africa class="size-6" />
-            <span>{{ __('pub_theme::headernav.markets') }}</span>
+            <span>{{ __('pub_theme::headernav.sections.markets.label') }}</span>
             <x-heroicon-o-chevron-down class="size-4" />
         </button>
         <div id="dropdown-markets" class="absolute z-20 hidden overflow-hidden rounded-lg border border-white bg-white p-2 text-sm">

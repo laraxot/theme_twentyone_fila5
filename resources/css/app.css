@@ -1,10 +1,5 @@
 @import 'tailwindcss';
 
-/* Blade modules: classi Tailwind usate dalle view dei moduli (non auto-rilevate) */
-@source '../../../../Modules/**/resources/views/**/*.blade.php';
-@source '../../../../Modules/**/*.php';
-@source '../../../../storage/framework/views/*.php';
-
 /* Required by all components */
 @import '../../../../vendor/filament/support/resources/css/index.css';
 
@@ -29,13 +24,14 @@
 /* Required by widgets */
 @import '../../../../vendor/filament/widgets/resources/css/index.css';
 
-@variant dark (&:where(.dark, .dark *));
-
 /* Swiper CSS */
 @import 'swiper/css/bundle';
 
 /* Custom modal styles */
 @import "./modal.css";
+
+/* Le viste caricate dal CMS e da Livewire sono fuori dalla directory del tema. */
+@source '../../../../Modules/*/resources/views/**/*.blade.php';
 
 /* Dark mode variant */
 @variant dark (&:where(.dark, .dark *));
@@ -82,47 +78,40 @@
 	@apply bg-red-600 hover:bg-red-700 text-white;
 }
 
-/* WCAG: placeholder Filament >= 4.5:1 su bianco */
-.fi-input::placeholder {
-	color: #6b7280;
+:root {
+    accent-color: #1d4ed8;
 }
 
-/*
- * Superfici del browser e stati (passaggio impeccable/ui-ux-pro-max, 2026-11-10).
- * Obiettivo WCAG 2.2 (PRODUCT.md): focus sempre visibile, contrasto, movimento ridotto.
- */
-:root {
-	accent-color: #1d4ed8;
+.fi-input::placeholder {
+    color: #64748b;
 }
-::selection {
-	background-color: #bfdbfe;
-	color: #0f172a;
+
+.dark .fi-input::placeholder {
+    color: #cbd5e1;
 }
+
 :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
-	outline: 3px solid #1d4ed8;
-	outline-offset: 2px;
-	border-radius: 0.375rem;
+    outline: 3px solid #1d4ed8;
+    outline-offset: 3px;
 }
-:where(.dark) :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
-	outline-color: #93c5fd;
+
+.dark :where(a, button, [role="button"], input, select, textarea, summary):focus-visible {
+    outline-color: #93c5fd;
 }
-:where(button, [role="button"], summary, label[for]) {
-	cursor: pointer;
-}
+
 :where(a) {
-	text-underline-offset: 0.2em;
+    text-underline-offset: 0.2em;
 }
-.tabular-nums,
+
 :where(table) {
-	font-variant-numeric: tabular-nums;
+    font-variant-numeric: tabular-nums;
 }
+
 @media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-		scroll-behavior: auto !important;
-	}
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }

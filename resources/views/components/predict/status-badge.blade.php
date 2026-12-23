@@ -12,7 +12,6 @@
             'label' => __('predict::common.labels.status.open.label'),
             'showAnimation' => true,
         ],
-        // Chiuso non è un errore: ambra (in attesa), non rosso.
         'closed' => [
             'classes' => 'bg-amber-100 text-amber-900 dark:bg-amber-900 dark:text-amber-100',
             'iconColor' => 'bg-amber-500',
@@ -42,6 +41,6 @@
 @endphp
 
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium {{ $statusConfig['classes'] }}">
-    <span class="w-2 h-2 {{ $statusConfig['iconColor'] }} rounded-full mr-1 {{ $withAnimation && $statusConfig['showAnimation'] ? 'animate-pulse' : '' }}"></span>
+    <span aria-hidden="true" class="w-2 h-2 {{ $statusConfig['iconColor'] }} rounded-full mr-1 {{ $withAnimation && $statusConfig['showAnimation'] ? 'motion-safe:animate-pulse' : '' }}"></span>
     {{ $statusConfig['label'] }}
 </span> 

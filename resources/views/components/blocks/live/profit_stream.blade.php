@@ -35,7 +35,7 @@
                     </span>
                     <div class="inline-flex items-center ml-2">
                         <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                        <span class="text-green-400 text-sm font-bold ml-1">LIVE</span>
+                        <span class="text-green-400 text-sm font-bold ml-1">{{ __('pub_theme::market_common.terms.live_upper.label') }}</span>
                     </div>
                 </h3>
                 <p class="text-gray-300 text-sm">{{ $subtitle }}</p>

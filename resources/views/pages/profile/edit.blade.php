@@ -1,13 +1,15 @@
 <?php
 
+declare(strict_types=1);
+
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Auth\Events\PasswordReset;
-use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Modules\Gdpr\Actions\Account\DeleteAccountAction;
+use Modules\User\Models\BaseUser;
 use function Laravel\Folio\{middleware, name};
 use Illuminate\Validation\Rule;
 use Livewire\Volt\Component;
-use Livewire\Attributes\Validate;
 use Livewire\Attributes\Locked;
 
 name('profile.edit');
@@ -15,7 +17,7 @@ middleware(['auth', 'verified']);
 
 new class extends Component {
     #[Locked]
-    public ?\Modules\User\Models\BaseUser $user = null;
+    public ?BaseUser $user = null;
 
     public string $first_name = '';
 
@@ -23,7 +25,6 @@ new class extends Component {
     public string $email = '';
     public string $current_password = '';
 
-    #[Validate('required|confirmed|min:8')]
     public string $new_password = '';
     public string $new_password_confirmation = '';
     public string $delete_confirm_password = '';
@@ -31,7 +32,7 @@ new class extends Component {
     public function mount(): void
     {
         $user = auth()->user();
-        if (! $user instanceof \Modules\User\Models\BaseUser) {
+        if (!$user instanceof BaseUser) {
             throw new \RuntimeException('Authenticated user is not a BaseUser');
         }
 
@@ -49,9 +50,7 @@ new class extends Component {
 
     public function updateProfile(): void
     {
-        if (! $this->user) {
-            return;
-        }
+        abort_unless($this->user && $this->user->is(auth()->user()), 403);
         // Unicità dell'email sul database degli utenti (connessione del modello): prima "unique:users"
         // cercava la tabella nel database principale, dove non esiste, e il salvataggio andava in errore.
         $this->validate([
@@ -60,71 +59,48 @@ new class extends Component {
             'email' => ['required', 'email', 'max:255', Rule::unique($this->user::class, 'email')->ignore($this->user->getKey())],
         ]);
 
-        // if the user hasn't changed their name or email and we also want to make, don't update and show error
-        if (!$this->user) {
-            return;
-        }
-
         if ($this->user->first_name === $this->first_name && $this->user->last_name === $this->last_name && $this->user->email === $this->email) {
             $this->dispatch('toast', message: __('Nothing to update.'), data: ['position' => 'top-right', 'type' => 'info']);
             return;
         }
 
-        if ($this->user) {
-            app(\Modules\Predict\Actions\Profile\UpdatePlayerDetailsAction::class)
-                ->execute($this->user, $this->first_name, $this->last_name, $this->email);
-        }
+        app(\Modules\Predict\Actions\Profile\UpdatePlayerDetailsAction::class)
+            ->execute($this->user, $this->first_name, $this->last_name, $this->email);
 
         $this->dispatch('toast', message: __('Successfully updated profile.'), data: ['position' => 'top-right', 'type' => 'success']);
     }
 
     public function updatePassword(): void
     {
-        $validated = $this->validate();
-
-        if (!$this->user || !Hash::check($this->current_password, $this->user->password)) {
-            $this->dispatch('toast', message: __('Current Password Incorrect'), data: ['position' => 'top-right', 'type' => 'danger']);
-            return;
+        try {
+            $this->validate([
+                'current_password' => ['required', 'current_password'],
+                'new_password' => ['required', 'confirmed', 'min:8'],
+            ]);
+            $user = auth()->user();
+            abort_unless($user instanceof BaseUser, 403);
+            $user->forceFill(['password' => Hash::make($this->new_password), 'remember_token' => Str::random(60)])->save();
+            $this->dispatch('toast', message: __('Successfully updated password.'), data: ['position' => 'top-right', 'type' => 'success']);
+        } finally {
+            $this->reset(['current_password', 'new_password', 'new_password_confirmation']);
         }
-
-        $this->user->fill(['password' => Hash::make($this->new_password), 'remember_token' => \Illuminate\Support\Str::random(60)])->save();
-        $this->dispatch('toast', message: __('Successfully updated password.'), data: ['position' => 'top-right', 'type' => 'success']);
-
-        $this->reset(['current_password', 'new_password', 'new_password_confirmation']);
     }
 
     public function destroy(): \Illuminate\Http\RedirectResponse
     {
-        if (!$this->user || !Hash::check($this->delete_confirm_password, $this->user->password)) {
-            $this->dispatch('toast', message: __('The Password you entered is incorrect'), data: ['position' => 'top-right', 'type' => 'danger']);
-            $this->reset(['delete_confirm_password']);
-            return redirect()->back();
-        }
-
         $user = auth()->user();
-        if (!$user) {
-            return redirect('/');
+        abort_unless($user instanceof BaseUser, 403);
+        Gate::authorize('deleteOwnAccount', $user);
+        try {
+            $this->validate(['delete_confirm_password' => ['required', 'current_password']]);
+        } finally {
+            $this->reset(['delete_confirm_password']);
         }
+        app(DeleteAccountAction::class)->execute($user);
 
-        \Illuminate\Support\Facades\Auth::logout();
-
-        // L'utente del tenant è Modules\Predict\Models\User (estende BaseUser, non Modules\User\Models\User):
-        // con il vecchio controllo l'account non veniva mai cancellato, si veniva solo disconnessi.
-        if ($user instanceof \Modules\User\Models\BaseUser) {
-            $user->delete();
-        }
-
-        request()
-            ->session()
-            ->invalidate();
-        request()
-            ->session()
-            ->regenerateToken();
-
-        return redirect('/');
+        return redirect('/'.app()->getLocale());
     }
 };
-
 ?>
 
 
@@ -142,21 +118,21 @@ new class extends Component {
                     class="p-4 bg-white shadow sm:p-8 dark:bg-gray-800 sm:rounded-lg dark:bg-gray-900/50 dark:border dark:border-gray-200/10">
                     <div class="max-w-xl">
                         <header>
-                            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('Profile Information') }}
+                            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('pub_theme::profile_page.information.title.title') }}
                             </h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                {{ __("Update your account's profile information and email address.") }}</p>
+                                {{ __('pub_theme::profile_page.information.description.description') }}</p>
                         </header>
                         <form wire:submit="updateProfile" class="mt-6 space-y-6">
                             <div class="grid gap-4 sm:grid-cols-2">
                                 <x-ui.input :label="__('pub_theme::auth.profile.first_name')" type="text" id="first_name" name="first_name" wire:model="first_name" autocomplete="given-name" />
                                 <x-ui.input :label="__('pub_theme::auth.profile.last_name')" type="text" id="last_name" name="last_name" wire:model="last_name" autocomplete="family-name" />
                             </div>
-                            <x-ui.input :label="__('Email address')" type="email" id="email" name="email"
+                            <x-ui.input :label="__('pub_theme::auth_pages.fields.email_address.label')" type="email" id="email" name="email"
                                 wire:model="email" />
                             <div class="flex items-start">
                                 <div>
-                                    <x-ui.button type="primary" submit="true">{{ __('Update') }}</x-ui.button>
+                                    <x-ui.button type="primary" submit="true">{{ __('pub_theme::profile_page.actions.update.label') }}</x-ui.button>
                                 </div>
                             </div>
                         </form>
@@ -169,23 +145,23 @@ new class extends Component {
                     class="p-4 bg-white shadow sm:p-8 dark:bg-gray-800 sm:rounded-lg dark:bg-gray-900/50 dark:border dark:border-gray-200/10">
                     <div class="max-w-xl">
                         <header>
-                            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('Update Password') }}
+                            <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('pub_theme::profile_page.password.title.title') }}
                             </h2>
                             <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                {{ __('Ensure your account is using a long, random password to stay secure.') }}</p>
+                                {{ __('pub_theme::profile_page.password.description.description') }}</p>
                         </header>
                         <form wire:submit="updatePassword" class="mt-6 space-y-6">
 
-                            <x-ui.input :label="__('Current Password')" type="password" id="current_password"
+                            <x-ui.input :label="__('pub_theme::profile_page.fields.current_password.label')" type="password" id="current_password"
                                 name="current_password" wire:model="current_password" />
-                            <x-ui.input :label="__('New Password')" type="password" id="new_password" name="new_password"
+                            <x-ui.input :label="__('pub_theme::profile_page.fields.new_password.label')" type="password" id="new_password" name="new_password"
                                 wire:model="new_password" />
-                            <x-ui.input :label="__('Confirm New Password')" type="password" id="new_password_confirmation"
+                            <x-ui.input :label="__('pub_theme::profile_page.fields.new_password_confirmation.label')" type="password" id="new_password_confirmation"
                                 name="new_password_confirmation" wire:model="new_password_confirmation" />
 
                             <div class="flex items-start">
                                 <div>
-                                    <x-ui.button type="primary" submit="true">{{ __('Update') }}</x-ui.button>
+                                    <x-ui.button type="primary" submit="true">{{ __('pub_theme::profile_page.actions.update.label') }}</x-ui.button>
                                 </div>
                             </div>
                         </form>
@@ -203,10 +179,10 @@ new class extends Component {
                         {{-- Delete User Form --}}
                         <section class="space-y-6">
                             <header>
-                                <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('Delete Account') }}
+                                <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">{{ __('pub_theme::profile_page.delete.title.title') }}
                                 </h2>
                                 <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">
-                                    {{ __('After deleting your account, all data and resources are permanently removed. Enter your password to confirm deletion.') }}
+                                    {{ __('pub_theme::profile_page.delete.description.description') }}
                                 </p>
                             </header>
 
@@ -214,7 +190,7 @@ new class extends Component {
                                 <div>
                                     <x-ui.button type="danger" x-data
                                         @click.prevent="$dispatch('open-modal', 'confirm-user-deletion')">
-                                        {{ __('Delete Account') }}
+                                        {{ __('pub_theme::profile_page.delete.open.label') }}
                                     </x-ui.button>
                                 </div>
                             </div>
@@ -223,24 +199,24 @@ new class extends Component {
                                 <form wire:submit="destroy" class="p-6">
 
                                     <h2 class="text-lg font-medium text-gray-900 dark:text-gray-100">
-                                        {{ __('Are you sure you want to delete your account?') }}</h2>
+                                        {{ __('pub_theme::profile_page.delete.confirm_question.title') }}</h2>
                                     <p class="mt-1 mb-6 text-sm text-gray-600 dark:text-gray-400">
-                                        {{ __('After deleting your account, all data and resources are permanently removed. Enter your password to confirm deletion.') }}
+                                        {{ __('pub_theme::profile_page.delete.description.description') }}
                                     </p>
 
-                                    <x-ui.input :label="__('Password')" type="password" id="delete_confirm_password"
+                                    <x-ui.input :label="__('pub_theme::auth_pages.fields.password.label')" type="password" id="delete_confirm_password"
                                         name="delete_confirm_password" wire:model="delete_confirm_password" />
 
                                     <div class="flex justify-end mt-6">
                                         <div>
                                             <x-ui.button type="secondary" x-on:click="$dispatch('close')">
-                                                {{ __('Cancel') }}
+                                                {{ __('pub_theme::profile_page.actions.cancel.label') }}
                                             </x-ui.button>
                                         </div>
 
                                         <div class="ml-3">
                                             <x-ui.button type="danger" submit="true">
-                                                {{ __('Delete Account') }}
+                                                {{ __('pub_theme::profile_page.delete.confirm.label') }}
                                             </x-ui.button>
                                         </div>
                                     </div>

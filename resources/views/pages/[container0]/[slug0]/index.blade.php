@@ -31,23 +31,12 @@ new class extends Component
 
         $resolved = app(ResolvePageAction::class)->execute($container0, $slug0);
 
-        $this->pageSlug = $resolved->pageSlug;
-
-        // Pagina inesistente o oggetto non trovato (es. /predicts/titolo-sbagliato): 404 vero.
-        // Prima usciva una pagina vuota o "Mercato non trovato." con stato 200.
         if (Page::findUniqueBySlug($resolved->pageSlug) === null
-            || ($resolved->item === null && $resolved->pageSlug === $container0.'.view')) {
+            || ($resolved->item === null && str_ends_with($resolved->pageSlug, '.view'))) {
             abort(404);
         }
 
-        $item = $resolved->item;
-
-        // Item mancante su vista dinamica '.view' o pagina CMS inesistente: 404, mai pagina vuota.
-        $isMissingView = $item === null
-            && (str_ends_with($this->pageSlug, '.view') || ! Page::where('slug', $this->pageSlug)->exists());
-        if ($isMissingView) {
-            abort(404);
-        }
+        $this->pageSlug = $resolved->pageSlug;
 
         $item = $resolved->item;
         $predictId = is_object($item) && isset($item->id) ? $item->id : null;
