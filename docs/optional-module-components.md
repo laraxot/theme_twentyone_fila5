@@ -17,6 +17,9 @@ in errore (componente sconosciuto) o porta a un 404.
 
 - Layout, header, footer e barra mobile richiamano componenti e pagine di un modulo specifico
   solo dentro `\Nwidart\Modules\Facades\Module::isEnabled('<Modulo>')`.
+- Dentro la guardia il componente si scrive `<x-dynamic-component component="modulo::nome" />`,
+  mai `<x-modulo::nome />`: Blade risolve i tag dei componenti in **compilazione**, anche dentro
+  un `@if` falso, e la pagina va in errore lo stesso.
 - I blocchi di un modulo (`components/blocks/predict/*`) non servono la guardia: compaiono solo
   se il contenuto CMS del progetto li usa.
 
@@ -24,7 +27,7 @@ in errore (componente sconosciuto) o porta a un 404.
 
 | File | Cosa è condizionato |
 |---|---|
-| `resources/views/components/layouts/app.blade.php` | `<x-predict::daily-bonus />`, `<x-predict::win-celebration />` |
+| `resources/views/components/layouts/app.blade.php` | `predict::daily-bonus`, `predict::win-celebration` (dinamici) |
 | `resources/views/layouts/mobile_tabs.blade.php` | tab Mercati (`/predicts`) e Classifica (`/leaderboard`); Cerca e Account restano per tutti |
 
 Test di regressione: `tests/Unit/OptionalModuleComponentsContractTest.php` (la correzione era

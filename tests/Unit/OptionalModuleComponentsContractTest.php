@@ -23,7 +23,9 @@ final class OptionalModuleComponentsContractTest extends TestCase
 
         self::assertStringContainsString(self::PREDICT_GUARD, $layout);
         self::assertSame(2, substr_count($layout, '@if ($predictEnabled)'));
-        foreach (['<x-predict::daily-bonus />', '<x-predict::win-celebration />'] as $component) {
+        // Un tag <x-predict::...> si risolve in compilazione, anche dentro un @if falso: va dinamico.
+        self::assertStringNotContainsString('<x-predict::', $layout);
+        foreach (['component="predict::daily-bonus"', 'component="predict::win-celebration"'] as $component) {
             $position = strpos($layout, $component);
             self::assertNotFalse($position, $component);
             $before = substr($layout, 0, $position);
