@@ -9,7 +9,7 @@
         </a>
         {{-- Il tema e' condiviso: i componenti di Predict solo dove il modulo e' attivo. x-dynamic-component perche' i tag dei
              componenti si risolvono gia' in compilazione, anche dentro un @if falso, e la pagina andrebbe in errore. --}}
-        @php($predictEnabled = \Nwidart\Modules\Facades\Module::isEnabled('Predict'))
+        @php($predictEnabled = (\Nwidart\Modules\Facades\Module::find('Predict')?->isEnabled() ?? false))
         @if ($predictEnabled)
             @auth
                 <x-dynamic-component component="predict::daily-bonus" />

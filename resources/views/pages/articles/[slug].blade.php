@@ -17,7 +17,11 @@ render(static fn (View $view, string $slug): View => $view->with('article', Arti
     ->firstOrFail()));
 ?>
 <x-layouts.app :title="$article->title">
-    <x-comment::styles />
+    {{-- Tema condiviso: il modulo Comment c'e' solo in alcuni progetti. x-dynamic-component perche' un tag statico
+         si risolve in compilazione e `view:cache` in produzione fallirebbe dove il modulo manca. --}}
+    @if ((\Nwidart\Modules\Facades\Module::find('Comment')?->isEnabled() ?? false))
+        <x-dynamic-component component="comment::styles" />
+    @endif
     <article class="mx-auto max-w-5xl px-4 py-8">
         <div class="flex flex-wrap gap-4 lg:flex-nowrap">
             @include('pub_theme::article.show.content')

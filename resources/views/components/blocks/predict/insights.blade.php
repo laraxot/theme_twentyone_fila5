@@ -54,7 +54,7 @@
 
     <div class="mt-6 grid gap-6 lg:grid-cols-3">
         <div class="lg:col-span-2">
-            <x-predict::probability-chart :predict="$predict" />
+            <x-dynamic-component component="predict::probability-chart" :predict="$predict" />
         </div>
 
         <section class="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm dark:border-gray-700 dark:bg-gray-800" aria-labelledby="activity-{{ $predict->id }}">
@@ -77,7 +77,7 @@
         </section>
     </div>
 
-    <x-predict::share-market :predict="$predict" />
+    <x-dynamic-component component="predict::share-market" :predict="$predict" />
 
     @livewire('predict.market-discussion', ['predictId' => (int) $predict->id], key('discussion-'.$predict->id))
 
@@ -91,7 +91,7 @@
                         <h3 class="font-semibold leading-snug text-gray-900 text-balance group-hover:text-blue-700 dark:text-white dark:group-hover:text-blue-300">{{ $market->title }}</h3>
                         <div class="flex flex-col gap-2">
                             @foreach ($top as $outcome)
-                                <x-predict::outcome-row :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" />
+                                <x-dynamic-component component="predict::outcome-row" :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" />
                             @endforeach
                         </div>
                     </a>

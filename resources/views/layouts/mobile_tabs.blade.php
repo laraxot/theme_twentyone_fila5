@@ -6,7 +6,7 @@
      */
     $lang = app()->getLocale();
     // Mercati e classifica sono pagine di Predict: il tema e' condiviso, senza il modulo sarebbero 404.
-    $tabs = \Nwidart\Modules\Facades\Module::isEnabled('Predict') ? [
+    $tabs = (\Nwidart\Modules\Facades\Module::find('Predict')?->isEnabled() ?? false) ? [
         ['href' => url($lang.'/predicts'), 'icon' => 'heroicon-o-globe-europe-africa', 'label' => __('pub_theme::headernav.markets')],
         ['href' => url($lang.'/leaderboard'), 'icon' => 'heroicon-o-trophy', 'label' => __('pub_theme::headernav.leaderboard')],
     ] : [];

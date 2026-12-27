@@ -29,11 +29,11 @@
             @foreach ($visibleOutcomes as $outcome)
                 <li>
                     @if ($canBet)
-                        <x-predict::outcome-row :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" :winner="$outcome['winner']" :interactive="true"
+                        <x-dynamic-component component="predict::outcome-row" :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" :winner="$outcome['winner']" :interactive="true"
                             wire:click="mountAction('bet', {{ \Illuminate\Support\Js::from(['predict_id' => $record->getKey(), 'rating_id' => $outcome['id']]) }})"
                             aria-label="{{ __('predict::place_bet.widget.bet_on', ['option' => $outcome['title']]) }}{{ $outcome['percentage'] !== null ? ' — '.number_format($outcome['percentage'], 0, ',', '.').'%' : '' }}" />
                     @else
-                        <x-predict::outcome-row :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" :winner="$outcome['winner']" />
+                        <x-dynamic-component component="predict::outcome-row" :title="$outcome['title']" :percentage="$outcome['percentage']" :image="$outcome['image']" :color="$outcome['color']" :winner="$outcome['winner']" />
                     @endif
                 </li>
             @endforeach
