@@ -80,6 +80,8 @@ Per problemi comuni, consulta la documentazione nella cartella `docs`:
 - [Section Template Contract](section-template-contract.md)
 
 ## Documentazione correlata
+
+- [Componenti di moduli opzionali](optional-module-components.md): Predict e altri moduli solo dove sono attivi
 - `laravel/Themes/TwentyOne/docs/` - Documentazione del tema
 - `project_docs/` - Documentazione di progetto (architettura, sviluppo)
 - `project_docs/roadmaps/` - Roadmap master e stato avanzamento

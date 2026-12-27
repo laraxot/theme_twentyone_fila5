@@ -7,17 +7,23 @@
         <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-gray-900 dark:focus:bg-gray-900 dark:focus:text-white">
             {{ __('pub_theme::ui.skip_to_content') }}
         </a>
-        @auth
-            <x-predict::daily-bonus />
-        @endauth
+        {{-- Il tema e' condiviso: i componenti di Predict solo dove il modulo e' attivo, altrimenti la pagina va in errore. --}}
+        @php($predictEnabled = \Nwidart\Modules\Facades\Module::isEnabled('Predict'))
+        @if ($predictEnabled)
+            @auth
+                <x-predict::daily-bonus />
+            @endauth
+        @endif
         <x-section slug="header" />
         <main id="main-content" tabindex="-1">
             {{ $slot }}
         </main>
         <x-section slug="footer" />
-        @auth
-            <x-predict::win-celebration />
-        @endauth
+        @if ($predictEnabled)
+            @auth
+                <x-predict::win-celebration />
+            @endauth
+        @endif
         @include('pub_theme::layouts.mobile_tabs')
         <x-cms::foot />
     </body>

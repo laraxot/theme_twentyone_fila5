@@ -5,11 +5,12 @@
      * nascosta alla vista ma resta leggibile dai lettori di schermo (sr-only), e il link ha un nome.
      */
     $lang = app()->getLocale();
-    $tabs = [
+    // Mercati e classifica sono pagine di Predict: il tema e' condiviso, senza il modulo sarebbero 404.
+    $tabs = \Nwidart\Modules\Facades\Module::isEnabled('Predict') ? [
         ['href' => url($lang.'/predicts'), 'icon' => 'heroicon-o-globe-europe-africa', 'label' => __('pub_theme::headernav.markets')],
         ['href' => url($lang.'/leaderboard'), 'icon' => 'heroicon-o-trophy', 'label' => __('pub_theme::headernav.leaderboard')],
-        ['href' => route('search'), 'icon' => 'heroicon-o-magnifying-glass', 'label' => __('pub_theme::headernav.search')],
-    ];
+    ] : [];
+    $tabs[] = ['href' => route('search'), 'icon' => 'heroicon-o-magnifying-glass', 'label' => __('pub_theme::headernav.search')];
     if (auth()->check()) {
         $tabs[] = ['href' => url($lang.'/pages/profile'), 'icon' => 'heroicon-o-user', 'label' => __('pub_theme::headernav.account')];
     }
