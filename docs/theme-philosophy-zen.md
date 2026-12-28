@@ -35,7 +35,7 @@ Non fa:
 
 ## Riferimenti bidirezionali
 
-- [TwentyOne docs index](./00-INDEX.md)
-- [Predict detail agnostic contract](./predict-detail-agnostic-contract.md)
+- [TwentyOne docs index](README.md#fonte-docs-00-index-md)
+- [Predict detail agnostic contract](predict-detail-agnostic-contract.md)
 - [Predict docs index](../../../Modules/Predict/docs/00-INDEX.md)
 - [AI agents architecture rule](../../../../bashscripts/ai/.agents/docs/architecture/filament-table-vs-blade-component.md)

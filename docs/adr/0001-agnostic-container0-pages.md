@@ -52,7 +52,7 @@ related:
 - Pro: un tipo nuovo si aggiunge con due JSON (`<tipo>.index.json`, `<tipo>.view.json`), senza toccare il tema.
 - Contro: i blocchi del dettaglio devono saper leggere `item`/`record` generici.
 - Debito: le Action `app/Actions/Hero` e `app/Actions/Markets` e diversi blocchi nominano ancora `Modules\Predict`
-  (vedi [contratti](../contracts/README.md)).
+  (vedi [contratti](../contracts/README.md#fonte-docs-contracts-readme-md)).
 
 ## Stato attuale
 

@@ -1,3 +1,12 @@
+# Readme
+
+<!-- Consolidamento lossless: corpi sorgente verbatim, provenienza e sha256 per sezione. -->
+
+
+## Fonte: docs/adr/README.md {#fonte-docs-adr-readme-md}
+
+<!-- sha256:1605fb6de313fa927ec1aa072180dd1de280b90c9bc1566fe1e6e305391c24c0 byte:3405 -->
+
 ---
 title: "ADR del tema TwentyOne"
 type: index
@@ -63,3 +72,24 @@ Contraddizioni trovate in `0001` (non corrette: sono scelte di prodotto):
   Sixteen sulle cartelle ammesse non si puo' scrivere.
 - Test sorgente per l'header: `groupBy('data.position')`, niente `<img`/`<a `, valore di ripiego su `get('left')`.
 - Decidere se `Modules\Predict` e' una dipendenza dichiarata del tema (`composer.json`) o va tolta dai blocchi.
+
+
+## Fonte: docs/adr/index.md {#fonte-docs-adr-index-md}
+
+<!-- sha256:91185bcfc9f3f7fac55e80d1e3b27565e2cad80a7171f6e4af1606986f4f5610 byte:496 -->
+
+---
+title: "Architecture Decision Records — TwentyOne"
+type: index
+unit: TwentyOne
+status: active
+created: 2026-11-26
+updated: 2026-11-26
+---
+
+# Architecture Decision Records — TwentyOne
+
+Indice operativo della cartella owner-local. Il formato e la governance condivisi sono in [Xot](../../../../Modules/Xot/docs/adr/README.md).
+
+- [0001-agnostic-container0-pages.md](0001-agnostic-container0-pages.md)
+- [0002-header-blocks-grouped-by-position.md](0002-header-blocks-grouped-by-position.md)

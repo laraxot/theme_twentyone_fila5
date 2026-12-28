@@ -1,3 +1,30 @@
+# Readme
+
+<!-- Consolidamento lossless: corpi sorgente verbatim, provenienza e sha256 per sezione. -->
+
+
+## Fonte: docs/contracts/INDEX.md {#fonte-docs-contracts-index-md}
+
+<!-- sha256:4788d17862ee8e3856e35c4caff76bc2d32fa56c06c70fef3f3683830776442b byte:756 -->
+
+# TwentyOne behavioral contract index
+
+This is the machine-readable inventory of behavioral contracts owned by the **TwentyOne** module.
+
+A contract describes an existing public operation or boundary. It names the owner, input, output, stable invariants, side effects and their order, errors, and non-goals. Every invariant gets a stable ID and a Pest group when a test exists; missing coverage is recorded as debt instead of being implied away.
+
+## Contracts
+- [resolve-cinematic-hero-data-action](resolve-cinematic-hero-data-action.md)
+
+## Authoring
+
+Use [Xot contract authoring standard](../../../../Modules/Xot/docs/contracts/contract-authoring-standard.md) and the shared template. Legacy behavior is documented as-is and is not a model for new code.
+
+
+## Fonte: docs/contracts/README.md {#fonte-docs-contracts-readme-md}
+
+<!-- sha256:0419adaac502df3db0455f565fac5923fb26c8ccf84a36a6a5f8cf4611f0e10f byte:3435 -->
+
 ---
 title: "Contratti del tema TwentyOne"
 type: index
@@ -65,3 +92,14 @@ metodo privato `tx()` esiste ma non e' mai usato. Nessuno la chiama, quindi oggi
 
 **Dove stanno i contratti applicativi:** nei moduli (`Modules/Cms/docs/contracts/` per la risoluzione delle pagine, il modulo
 di dominio per mercati e quote). Se il tema acquisisce un'Action che scrive dati o chiama l'esterno, il contratto va qui.
+
+
+## Fonte: docs/contracts/index.md {#fonte-docs-contracts-index-md}
+
+<!-- sha256:de1f3bfade5a812a6d2ccfb2f9d326a873809bae4a12c6a688f1a0f1e058467c byte:279 -->
+
+# Behavioral and surface contracts — TwentyOne
+
+Indice operativo della cartella owner-local. Il formato e la governance condivisi sono in [Xot](../../../../Modules/Xot/docs/contracts/README.md).
+
+- [resolve-cinematic-hero-data-action.md](resolve-cinematic-hero-data-action.md)

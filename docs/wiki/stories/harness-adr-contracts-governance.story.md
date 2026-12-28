@@ -20,7 +20,7 @@ workflow agente. Xot resta owner delle regole trasversali.
 
 ## Stato
 
-- [x] ADR substantive owner: [container0 agnostico](../adr/0001-agnostic-container0-pages.md)
+- [x] ADR substantive owner: [container0 agnostico](../../adr/0001-agnostic-container0-pages.md)
 - [x] Indice `docs/adr/README.md` aggiornato con link relativi
 - [x] Gate `PackagesHaveContractsAndAdrTest` verde (substantive ADR + sezioni minime)
 

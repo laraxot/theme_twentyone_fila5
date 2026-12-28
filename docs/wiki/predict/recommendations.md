@@ -343,7 +343,7 @@ L'implementazione graduale permetterà di testare e ottimizzare ogni funzionalit
 ## 🔗 Documenti Correlati
 
 - [Analisi Dettagliata](../../archive/docs-legacy/predict/analysis.md)
-- [Best Practices](./best-practices.md)
+- [Best Practices](best-practices.md)
 - [Implementazione Tecnica](../../archive/docs-legacy/predict/implementation.md)
 
 ---

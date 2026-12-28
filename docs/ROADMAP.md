@@ -1,3 +1,12 @@
+# Roadmap
+
+<!-- Consolidamento lossless: corpi sorgente verbatim, provenienza e sha256 per sezione. -->
+
+
+## Fonte: docs/ROADMAP.md {#fonte-docs-roadmap-md}
+
+<!-- sha256:d48eade0c4d9f342cf99375abfd2f96f6bf248b4ac66879babe8745afc9da3ce byte:12795 -->
+
 # 🎨 TWENTYONE THEME - ROADMAP 2025
 
 **Tema**: TwentyOne (Admin Interface)  
@@ -494,3 +503,43 @@ TwentyOne Theme
 ---
 
 *Questa roadmap è specifica per il tema TwentyOne e viene aggiornata regolarmente in base ai progressi e alle nuove esigenze.*
+
+
+## Fonte: docs/roadmap/theme-roadmap.md {#fonte-docs-roadmap-theme-roadmap-md}
+
+<!-- sha256:e9ac5c20ea856e6829804ef93b6c60240d346ea26877aacfec5370f3635e6a67 byte:1100 -->
+
+---
+title: "Theme TwentyOne roadmap"
+type: roadmap
+theme: TwentyOne
+period: "2025-Q4"
+tags: [roadmap, twentyone]
+updated: 2026-10-28
+---
+
+# Theme TwentyOne Roadmap (2025 Q4)
+
+## Vision & Scope
+- Alternate theme with parity to Sixteen, used for A/B or tenant branding.
+
+## Key Outcomes
+- Shared components with UI module, overrides documented
+
+## Milestones
+- [ ] Ensure section/block compatibility with CMS
+- [ ] Theme asset pipeline documented
+
+## Acceptance Criteria
+- Swap between themes without functional regressions
+
+## Next Steps (Q4 2025)
+1. Achieve component parity with `Themes/Sixteen` for all core UI elements
+2. Validate compatibility with `Modules/Cms` sections/blocks (render tests per block)
+3. Align Vite asset pipeline and env config (mirroring Sixteen)
+4. Document overrides vs shared components with `Modules/UI`
+
+## Documentation Maintenance
+- Add cross-links to `Themes/Sixteen/docs/ROADMAP.md` and `Modules/UI/docs/components_guide.md`
+- Include a matrix: Component name | Source (UI/Sixteen) | Override (TwentyOne)
+- Add a short "Theme swap QA checklist" for regression tests

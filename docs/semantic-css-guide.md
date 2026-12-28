@@ -286,8 +286,8 @@ Themes/TwentyOne/
 ## 📚 Related Documents
 
 ### Internal
-- [THEME_PHILOSOPHY_ZEN.md](./theme-philosophy-zen.md) - Ruolo del tema
-- [PREDICT_DETAIL_AGNOSTIC_CONTRACT.md](./predict-detail-agnostic-contract.md) - Contratto detail
+- [THEME_PHILOSOPHY_ZEN.md](theme-philosophy-zen.md) - Ruolo del tema
+- [PREDICT_DETAIL_AGNOSTIC_CONTRACT.md](predict-detail-agnostic-contract.md) - Contratto detail
 - [no-predict-specific-pages-in-theme.md](../archive/docs-legacy/root/no-predict-specific-pages-in-theme.md) - Divieto pagine modulo-specific
 
 ### External
